@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Light-first site. Dark "ink" bands are used per section, not via OS dark mode. */
+
+body {
+  background: var(--k-bg);
+  color: var(--k-text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--k-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

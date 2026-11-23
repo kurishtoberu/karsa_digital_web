@@ -1,0 +1,106 @@
+/* Karsa Digital Nusantara design tokens, generated from replica/design/tokens.json.
+   Palette "Samudra & Kunyit". Change values in tokens.json first, run contrast.py, then mirror here.
+   Tailwind class names: role "text" -> fg, "text-muted" -> fg-muted (avoids `text-text`). */
+
+:root {
+  --k-bg: #ffffff;
+  --k-surface: #f5f7f8;
+  --k-surface-2: #ebeff1;
+  --k-border: #dde3e7;
+  --k-border-input: #7c8a94;
+  --k-text: #0e1a22;
+  --k-text-muted: #51606b;
+  --k-accent: #0b6b66;
+  --k-accent-hover: #08524e;
+  --k-accent-soft: #e3f3f1;
+  --k-on-accent: #ffffff;
+  --k-highlight: #f2b134;
+  --k-on-highlight: #1f1600;
+  --k-ink: #0b1f2a;
+  --k-ink-2: #13303f;
+  --k-on-ink: #f2f6f8;
+  --k-on-ink-muted: #a9b8c2;
+  --k-accent-on-ink: #5fd3c6;
+  --k-danger: #b42318;
+  --k-danger-soft: #fdecea;
+  --k-success: #137a47;
+  --k-success-soft: #e6f4ec;
+  --k-warning: #a14a07;
+  --k-warning-soft: #fdf1e3;
+  --k-app-inventory: #1d5fd1;
+  --k-app-crm: #6d3fd6;
+  --k-app-pos: #c2410c;
+  --k-app-wms: #0e7490;
+  --k-app-absensi: #183153;
+  /* Teng! product brand (Absensi demo only) */
+  --k-teng-navy: #183153;
+  --k-teng-dark: #0f2238;
+  --k-teng-soft: #e3e9f2;
+  --k-teng-line: #b9c7db;
+}
+
+@theme inline {
+  --color-bg: var(--k-bg);
+  --color-surface: var(--k-surface);
+  --color-surface-2: var(--k-surface-2);
+  --color-border: var(--k-border);
+  --color-border-input: var(--k-border-input);
+  --color-fg: var(--k-text);
+  --color-fg-muted: var(--k-text-muted);
+  --color-accent: var(--k-accent);
+  --color-accent-hover: var(--k-accent-hover);
+  --color-accent-soft: var(--k-accent-soft);
+  --color-on-accent: var(--k-on-accent);
+  --color-highlight: var(--k-highlight);
+  --color-on-highlight: var(--k-on-highlight);
+  --color-ink: var(--k-ink);
+  --color-ink-2: var(--k-ink-2);
+  --color-on-ink: var(--k-on-ink);
+  --color-on-ink-muted: var(--k-on-ink-muted);
+  --color-accent-on-ink: var(--k-accent-on-ink);
+  --color-danger: var(--k-danger);
+  --color-danger-soft: var(--k-danger-soft);
+  --color-success: var(--k-success);
+  --color-success-soft: var(--k-success-soft);
+  --color-warning: var(--k-warning);
+  --color-warning-soft: var(--k-warning-soft);
+  --color-app-inventory: var(--k-app-inventory);
+  --color-app-crm: var(--k-app-crm);
+  --color-app-pos: var(--k-app-pos);
+  --color-app-wms: var(--k-app-wms);
+  --color-app-absensi: var(--k-app-absensi);
+  --color-teng-navy: var(--k-teng-navy);
+  --color-teng-dark: var(--k-teng-dark);
+  --color-teng-soft: var(--k-teng-soft);
+  --color-teng-line: var(--k-teng-line);
+
+  --radius-teng: 4px;
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 2.125rem;
+  --text-2xl: 2.5rem;
+  --text-2xl--line-height: 2.875rem;
+  --text-display: 3.5rem;
+  --text-display--line-height: 3.75rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --shadow-card: 0 1px 2px rgba(11, 31, 42, 0.06), 0 1px 3px rgba(11, 31, 42, 0.1);
+  --shadow-pop: 0 12px 32px rgba(11, 31, 42, 0.16);
+
+  --ease-k: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

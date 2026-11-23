@@ -1,0 +1,42 @@
+feature,area,priority,original,clone,notes
+Header nav with Products mega-menu,navigation,must,partial,yes,"Aplikasi mega-menu, keyboard + Escape"
+Mobile nav drawer,navigation,must,yes,yes,
+Home hero with clear CTA (Explore apps / Try demo),home,must,partial,yes,CTA Coba demo Inventory
+App catalog page with category filter,catalog,must,no,yes,filter + search + empty state
+App card with Live demo badge,catalog,must,no,yes,Live demo / Demo segera
+App detail page template driven by data,product,must,yes,yes,content/apps.ts
+Feature cards linked to feature panels,product,must,yes,partial,feature grid; no tab-to-panel with screenshots yet
+Live interactive demo per app (seed data no login),demo,must,no,partial,"2 of 5 apps (Inventory, Absensi/Teng!)"
+Demo reset button and demo-mode banner,demo,must,no,yes,
+Lead form with validation and success state,leads,must,yes,yes,values kept after errors
+Lead form actually delivered (email or DB),leads,must,yes,partial,fake data layer lib/leads.ts; needs /replica-backend
+Floating WhatsApp button with per-page prefill,contact,must,yes,yes,number is a placeholder
+Footer with products company legal social,layout,must,yes,yes,social links hidden until filled
+Solutions by industry tabs,home,should,yes,yes,
+Benefits list on product page,product,should,yes,yes,
+Pricing card (optional per app),product,should,yes,yes,Inventory only; example price
+Contact page with app prefill via query param,leads,should,partial,yes,
+About page with vision mission timeline,company,should,yes,partial,values only; needs real story and milestones
+Stats section,home,should,yes,no,use Karsa real numbers only
+Client logo wall,home,should,yes,no,only real Karsa clients
+Language switcher id/en,i18n,should,partial,no,eDOT shows only en
+SEO metadata and OG image per app,seo,should,yes,partial,title/description + sitemap/robots; no OG image
+Articles list and detail,content,could,yes,no,
+Career and jobs pages,company,could,yes,no,
+Privacy policy and terms pages,legal,could,yes,partial,"draft, needs legal review"
+Product slider on home,home,could,yes,no,
+Help page,support,could,yes,no,
+Book a demo call scheduling,leads,could,no,no,
+Analytics on demo usage,analytics,could,no,no,
+eDOT products brand and copy,content,skip,yes,skip,owned by eDOT; write Karsa's own
+ISO 27001 badge,trust,skip,yes,skip,only if Karsa is certified
+Resold partner products (Acumatica Zyllem),catalog,skip,yes,skip,partner deals not features
+Referral commission program,marketing,skip,yes,skip,business decision outside the site
+Demo Inventory (produk stok masuk/keluar alert minimum),demo,must,no,yes,"plus opname, supplier, CSV export, mobile cards"
+Demo POS (keranjang pembayaran struk tutup shift),demo,must,no,no,mobile friendly
+Demo CRM (kontak pipeline kanban aktivitas),demo,must,no,no,
+Demo WMS (penerimaan put-away picking stock opname),demo,must,no,no,
+Demo Absensi (clock-in simulasi rekap cuti),demo,must,no,yes,Teng! two-role demo (Karyawan + Admin PT); camera/GPS simulated
+Shared demo company seed across apps,demo,should,no,partial,PT Maju Bersama used in Inventory only so far
+Lead consent checkbox (UU PDP),leads,must,no,yes,
+Lead spam protection (Turnstile honeypot rate limit),leads,must,no,partial,honeypot only; Turnstile + rate limit in backend

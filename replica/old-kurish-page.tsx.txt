@@ -1,0 +1,261 @@
+// app/page.tsx
+// Ready for Vercel Deployment (Next.js + Tailwind CSS)
+
+export default function KurishTechPortfolio() {
+  return (
+    <div className="min-h-screen bg-black text-white font-sans">
+      {/* Hero Section */}
+      <section className="relative overflow-hidden border-b border-red-900/40">
+        <div className="absolute inset-0 bg-gradient-to-br from-red-700/20 via-black to-black" />
+
+        <div className="relative max-w-7xl mx-auto px-6 py-24 lg:py-32">
+          <div className="grid lg:grid-cols-2 gap-14 items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-red-500/30 bg-red-500/10 text-red-300 text-sm mb-6">
+                Modern Digital Solutions
+              </div>
+
+              <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
+                Kurish <span className="text-red-500">Tech</span>
+              </h1>
+
+              <p className="mt-6 text-zinc-300 text-lg leading-relaxed max-w-xl">
+                Modern internal digital tools for business management, inventory tracking,
+                and CRM operations. Built for efficiency, automation, and scalability.
+              </p>
+
+              <div className="mt-10 flex flex-wrap gap-4">
+                <a
+                  href="#tools"
+                  className="px-6 py-3 rounded-2xl bg-red-600 hover:bg-red-500 transition text-white font-medium shadow-lg shadow-red-700/20"
+                >
+                  Explore Tools
+                </a>
+
+                <a
+                  href="https://wa.me/628000000000"
+                  className="px-6 py-3 rounded-2xl border border-zinc-700 hover:border-red-500 transition text-zinc-200"
+                >
+                  Contact Us
+                </a>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="absolute inset-0 bg-red-600/20 blur-3xl rounded-full" />
+
+              <div className="relative rounded-3xl border border-zinc-800 bg-zinc-950/70 backdrop-blur-xl p-8 shadow-2xl">
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <p className="text-zinc-400 text-sm">Dashboard Preview</p>
+                    <h3 className="text-2xl font-semibold mt-1">Kurish Admin</h3>
+                  </div>
+
+                  <div className="w-12 h-12 rounded-2xl bg-red-600 flex items-center justify-center text-xl font-bold">
+                    K
+                  </div>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-zinc-400">Inventory Status</p>
+                        <h4 className="text-xl font-semibold mt-1">1,284 Items</h4>
+                      </div>
+
+                      <div className="text-green-400 text-sm">+12%</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                      <p className="text-sm text-zinc-400">Clients</p>
+                      <h4 className="text-2xl font-bold mt-2">324</h4>
+                    </div>
+
+                    <div className="p-4 rounded-2xl bg-zinc-900 border border-zinc-800">
+                      <p className="text-sm text-zinc-400">Active Tools</p>
+                      <h4 className="text-2xl font-bold mt-2">2</h4>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Tools Section */}
+      <section id="tools" className="max-w-7xl mx-auto px-6 py-24">
+        <div className="text-center mb-16">
+          <p className="text-red-400 uppercase tracking-[0.2em] text-sm">
+            Our Solutions
+          </p>
+
+          <h2 className="text-4xl lg:text-5xl font-bold mt-4">
+            Internal Business Tools
+          </h2>
+
+          <p className="text-zinc-400 mt-6 max-w-2xl mx-auto">
+            Designed to simplify operational workflow, improve business management,
+            and accelerate team productivity.
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Tool 1 */}
+          <div className="group rounded-3xl border border-zinc-800 bg-zinc-950 hover:border-red-600/50 transition overflow-hidden">
+            <div className="h-2 bg-gradient-to-r from-red-700 to-red-500" />
+
+            <div className="p-8">
+              <div className="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/30 flex items-center justify-center text-red-400 text-2xl mb-6">
+                📦
+              </div>
+
+              <h3 className="text-2xl font-semibold">
+                Internal Tools Inventory
+              </h3>
+
+              <p className="text-zinc-400 mt-4 leading-relaxed">
+                Inventory management system for tracking stock, monitoring product flow,
+                and managing internal warehouse operations efficiently.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <span className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-300">
+                  Stock Management
+                </span>
+
+                <span className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-300">
+                  Analytics
+                </span>
+
+                <span className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-300">
+                  Automation
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Tool 2 */}
+          <div className="group rounded-3xl border border-zinc-800 bg-zinc-950 hover:border-red-600/50 transition overflow-hidden">
+            <div className="h-2 bg-gradient-to-r from-red-700 to-red-500" />
+
+            <div className="p-8">
+              <div className="w-14 h-14 rounded-2xl bg-red-600/20 border border-red-500/30 flex items-center justify-center text-red-400 text-2xl mb-6">
+                👥
+              </div>
+
+              <h3 className="text-2xl font-semibold">
+                Internal Tools CRM
+              </h3>
+
+              <p className="text-zinc-400 mt-4 leading-relaxed">
+                Customer relationship management platform for organizing clients,
+                sales pipelines, communication tracking, and business growth.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <span className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-300">
+                  Client Database
+                </span>
+
+                <span className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-300">
+                  Sales Tracking
+                </span>
+
+                <span className="px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-zinc-300">
+                  Team Collaboration
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="border-y border-zinc-900 bg-zinc-950/50">
+        <div className="max-w-7xl mx-auto px-6 py-20 grid md:grid-cols-3 gap-10">
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Modern UI</h3>
+            <p className="text-zinc-400 leading-relaxed">
+              Sleek and responsive interface designed for modern businesses and mobile users.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Fast Performance</h3>
+            <p className="text-zinc-400 leading-relaxed">
+              Optimized architecture for fast loading speed and seamless user experience.
+            </p>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-4">Scalable System</h3>
+            <p className="text-zinc-400 leading-relaxed">
+              Built to grow with your business and support future internal tools expansion.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="max-w-5xl mx-auto px-6 py-24 text-center">
+        <div className="rounded-[2rem] border border-red-500/20 bg-gradient-to-br from-red-700/10 to-black p-12">
+          <h2 className="text-4xl font-bold">
+            Build Better Internal Systems
+          </h2>
+
+          <p className="text-zinc-400 mt-6 text-lg max-w-2xl mx-auto">
+            Kurish Tech helps businesses simplify operations through modern digital solutions.
+          </p>
+
+          <div className="mt-10 flex flex-wrap justify-center gap-4">
+            <a
+              href="https://wa.me/628000000000"
+              className="px-7 py-4 rounded-2xl bg-red-600 hover:bg-red-500 transition font-medium"
+            >
+              Contact via WhatsApp
+            </a>
+
+            <a
+              href="#tools"
+              className="px-7 py-4 rounded-2xl border border-zinc-700 hover:border-red-500 transition"
+            >
+              View Tools
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-zinc-900 py-10 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 className="text-xl font-bold">
+              Kurish <span className="text-red-500">Tech</span>
+            </h3>
+            <p className="text-zinc-500 mt-2 text-sm">
+              Modern Internal Tools & Business Solutions.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-6 text-zinc-400 text-sm">
+            <a href="#" className="hover:text-red-400 transition">
+              Instagram
+            </a>
+
+            <a href="#" className="hover:text-red-400 transition">
+              TikTok
+            </a>
+
+            <a href="#" className="hover:text-red-400 transition">
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
