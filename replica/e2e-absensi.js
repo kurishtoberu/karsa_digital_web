@@ -53,17 +53,17 @@ const ok = (name, cond, extra = "") => results.push(`${cond ? "PASS" : "FAIL"}  
   ok("sick leave requires attachment", await page.getByText("wajib melampirkan surat dokter").isVisible());
   await page.setInputFiles("#lv-file", { name: "surat-dokter-uji.jpg", mimeType: "image/jpeg", buffer: Buffer.from([0xff, 0xd8, 0xff]) });
   await page.getByRole("button", { name: "Kirim pengajuan" }).click();
-  await page.getByText("Pengajuan dikirim ke Admin PT").waitFor();
+  await page.getByText("Pengajuan dikirim ke Admin").waitFor();
   ok("sick leave submitted and pending", await page.getByText("surat-dokter-uji.jpg").isVisible());
 
   // Admin: today table + approve + reject
-  await page.getByRole("radio", { name: /Admin PT/ }).click();
+  await page.getByRole("radio", { name: /Admin/ }).click();
   await page.getByRole("heading", { name: "Hari ini", exact: true }).waitFor();
   const myRow = page.locator("tbody tr", { hasText: "Rina Wulandari" });
   ok("admin sees demo employee check-in", !(await myRow.innerText()).includes("Belum absen"));
   await page.screenshot({ path: path.join(OUT, "S05-absensi-admin-today-1440.png"), fullPage: true });
 
-  await page.getByRole("navigation", { name: "Menu Admin PT" }).getByRole("button", { name: /Persetujuan/ }).click();
+  await page.getByRole("navigation", { name: "Menu Admin" }).getByRole("button", { name: /Persetujuan/ }).click();
   const myCard = page.locator("li", { hasText: "surat-dokter-uji.jpg" });
   await myCard.getByRole("button", { name: "Setujui" }).click();
   await page.getByText("Pengajuan Rina Wulandari disetujui").waitFor();
@@ -108,7 +108,7 @@ const ok = (name, cond, extra = "") => results.push(`${cond ? "PASS" : "FAIL"}  
   }
   const navBox = await mp.getByRole("navigation", { name: "Navigasi karyawan" }).boundingBox();
   ok("390px bottom nav fully visible", navBox && navBox.y + navBox.height <= 844, `bottom=${navBox && Math.round(navBox.y + navBox.height)}`);
-  await mp.getByRole("radio", { name: /Admin PT/ }).click();
+  await mp.getByRole("radio", { name: /Admin/ }).click();
   await mp.getByRole("heading", { name: "Hari ini", exact: true }).waitFor();
   const ov2 = await mp.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   ok("390px admin no page scroll", ov2 <= 0, `overflow=${ov2}px`);

@@ -22,11 +22,6 @@ const values = [
   { icon: Layers, title: "Tumbuh bertahap", body: "Mulai dari satu aplikasi, lalu tambahkan modul lain ketika bisnis Anda siap." },
 ];
 
-const team = [
-  { name: "Christoffel Lumban Gaol", role: "Head of Product & Director" },
-  { name: "Teguh Risdiyanto", role: "Chief Technology Officer" },
-];
-
 const commitments = [
   { icon: Handshake, title: "Pendampingan implementasi", body: "Kami bantu menyiapkan data awal dan melatih tim Anda sampai aplikasi benar-benar dipakai." },
   { icon: ShieldCheck, title: "Data milik Anda", body: "Data usaha Anda adalah milik Anda. Kami menjaganya dan tidak menjualnya kepada pihak lain." },
@@ -98,27 +93,6 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Team */}
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Tim kami</p>
-          <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Orang di balik Karsa</h2>
-          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:max-w-3xl">
-            {team.map((m) => (
-              <li key={m.name} className="flex items-center gap-4 rounded-lg border border-border p-6">
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-accent-soft text-lg font-extrabold text-accent" aria-hidden>
-                  {m.name.split(" ").slice(0, 2).map((w) => w[0]).join("")}
-                </span>
-                <div>
-                  <h3 className="font-bold">{m.name}</h3>
-                  <p className="mt-1 text-sm text-fg-muted">{m.role}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
       </section>
 
       {/* Commitments */}

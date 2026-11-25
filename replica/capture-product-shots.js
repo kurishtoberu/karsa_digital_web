@@ -61,11 +61,11 @@ async function tengNiceState(page) {
 
   await cleanStart(p, "/apps/absensi/demo");
   await tengNiceState(p);
-  await p.getByRole("radio", { name: /Admin PT/ }).click();
+  await p.getByRole("radio", { name: /Admin/ }).click();
   await p.getByRole("heading", { name: "Hari ini", exact: true }).waitFor();
   await p.addStyleTag({ content: HIDE });
   await p.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-admin-today.jpg") });
-  await p.getByRole("navigation", { name: "Menu Admin PT" }).getByRole("button", { name: /Persetujuan/ }).click();
+  await p.getByRole("navigation", { name: "Menu Admin" }).getByRole("button", { name: /Persetujuan/ }).click();
   await p.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-admin-approvals.jpg") });
   }
   await desk.close();

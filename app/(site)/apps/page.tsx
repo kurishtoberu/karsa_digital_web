@@ -3,7 +3,7 @@ import { Catalog } from "@/components/site/catalog";
 
 export const metadata: Metadata = {
   title: "Semua aplikasi",
-  description: "Katalog aplikasi bisnis Karsa: Ringkasin!, Karsa Inventory, dan Teng! Absensi.",
+  description: "Katalog aplikasi bisnis Karsa: Ringkasin!, Karsa Inventory, dan Teng! Absen.",
 };
 
 export default function AppsPage() {

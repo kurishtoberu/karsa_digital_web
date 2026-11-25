@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, CheckCircle2, MousePointerClick, MessagesSquare, Rocket } from "lucide-react";
 import { HeroComposition } from "@/components/site/app-preview";
 import { HeroCarousel } from "@/components/site/hero-carousel";
@@ -33,7 +34,7 @@ export default function HomePage() {
               Aplikasi bisnis yang bisa Anda <span className="text-highlight">coba dulu</span>.
             </h1>
             <p className="mt-5 max-w-xl text-base text-on-ink-muted sm:text-lg sm:font-normal">
-              Pantau usaha dengan Ringkasin!, kelola stok dengan Karsa Inventory, dan catat kehadiran dengan Teng! Absensi.
+              Pantau usaha dengan Ringkasin!, kelola stok dengan Karsa Inventory, dan catat kehadiran dengan Teng! Absen.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="/apps/ringkasin/demo" variant="highlight" size="lg">
@@ -193,12 +194,11 @@ export default function HomePage() {
 
       {/* CTA */}
       <section className="px-4 pb-20 sm:px-6">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 rounded-xl bg-ink p-8 text-on-ink sm:p-12 lg:flex-row lg:items-center">
-          <div>
+        <div className="mx-auto grid max-w-[1200px] overflow-hidden rounded-xl bg-ink text-on-ink lg:grid-cols-[1fr_auto]">
+          <div className="p-8 sm:p-12">
             <h2 className="text-xl font-bold">Penasaran rasanya? Semua demo sudah bisa dibuka sekarang.</h2>
             <p className="mt-2 text-on-ink-muted">Data contoh tersimpan di browser Anda dan bisa di-reset kapan saja.</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3">
             <ButtonLink href="/apps/" variant="highlight" size="lg">
               Pilih demo <ArrowRight className="size-4" aria-hidden />
             </ButtonLink>
@@ -206,6 +206,8 @@ export default function HomePage() {
               Bicara dengan tim
             </ButtonLink>
           </div>
+          </div>
+          <Image src="/illustrations/teng-hand-phone.svg" alt="Tangan memegang ponsel yang membuka demo Teng! Absen" width={610} height={720} className="hidden w-56 self-end pt-8 lg:mr-16 lg:block" />
         </div>
       </section>
     </>

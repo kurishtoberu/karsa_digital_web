@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CalendarClock, CheckCircle2, Clock, FileText, Inbox, LayoutDashboard, UserCheck, UserX, Users } from "lucide-react";
+import { Bell, CalendarClock, CheckCircle2, Clock, FileText, Inbox, LayoutDashboard, UserCheck, UserX, Users } from "lucide-react";
 import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/cn";
 import {
@@ -40,20 +40,23 @@ export function AdminApp({ state, dispatch }: { state: AbsensiState; dispatch: (
   ];
 
   return (
-    <div className="flex min-h-full flex-col bg-surface lg:flex-row">
-      <aside className="border-b border-border bg-bg lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
-        <div className="hidden px-5 pb-2 pt-5 lg:block">
-          <TengWordmark />
-          <p className="text-[11px] text-fg-muted">by Karsa Digital Nusantara</p>
-          <div className="mt-4 rounded-teng bg-teng-soft px-3 py-2">
-            <p className="text-[11px] text-fg-muted">Perusahaan</p>
-            <p className="text-sm font-bold text-teng-navy">PT Maju Bersama</p>
-            <p className="text-[11px] text-fg-muted">MBR · WIB</p>
+    <div className="flex min-h-full flex-col bg-[#eef1f5] lg:flex-row">
+      {/* Mirrors apps/teng layouts/teng-layout.tsx: white sidebar, company box, grouped menu, topbar with bell + profile */}
+      <aside className="border-b border-teng-line bg-bg lg:w-[248px] lg:shrink-0 lg:border-b-0 lg:border-r">
+        <div className="hidden px-3 pt-6 lg:block">
+          <div className="border-b border-teng-line px-3 pb-4">
+            <TengWordmark />
+            <p className="mt-1 text-[11px] text-fg-muted">by Karsa Digital Nusantara</p>
           </div>
-          <p className="mt-5 text-[11px] font-bold uppercase tracking-wider text-fg-muted">Operasional</p>
+          <div className="mt-3 rounded-teng bg-[#f2f2f2] p-3">
+            <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-teng-navy">Perusahaan</p>
+            <p className="mt-0.5 text-sm font-semibold text-[#262626]">PT Maju Bersama</p>
+            <p className="text-xs text-fg-muted">MBR · WIB</p>
+          </div>
+          <p className="mx-3 mb-1.5 mt-5 text-[11px] font-bold uppercase tracking-[0.08em] text-fg-muted">Operasional</p>
         </div>
-        <nav aria-label="Menu Admin PT" className="overflow-x-auto px-2 py-2 lg:py-1">
-          <ul className="flex gap-1 lg:flex-col">
+        <nav aria-label="Menu Admin" className="overflow-x-auto px-2 py-2 lg:px-3 lg:py-0">
+          <ul className="flex gap-1 lg:flex-col lg:gap-0.5">
             {nav.map((n) => {
               const active = view === n.id;
               return (
@@ -63,14 +66,14 @@ export function AdminApp({ state, dispatch }: { state: AbsensiState; dispatch: (
                     onClick={() => setView(n.id)}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "flex w-full items-center gap-2.5 whitespace-nowrap rounded-teng px-3 py-2 text-sm font-semibold",
-                      active ? "bg-teng-navy text-white" : "text-fg-muted hover:bg-surface hover:text-fg",
+                      "flex min-h-[42px] w-full items-center gap-3 whitespace-nowrap rounded-teng px-3 text-sm",
+                      active ? "bg-teng-navy/[0.07] font-semibold text-teng-navy" : "text-[#333] hover:bg-teng-navy/[0.07]",
                     )}
                   >
-                    <n.icon className="size-4" aria-hidden />
+                    <n.icon className="size-[19px]" aria-hidden />
                     {n.label}
                     {n.badge ? (
-                      <span className={cn("ml-auto rounded-full px-1.5 text-[11px] font-bold", active ? "bg-white text-teng-navy" : "bg-danger text-white")}>
+                      <span className="ml-auto inline-flex h-5 min-w-[22px] items-center justify-center rounded-md bg-teng-navy px-1.5 text-[11px] font-bold text-white">
                         {n.badge}
                         <span className="sr-only"> menunggu</span>
                       </span>
@@ -81,16 +84,54 @@ export function AdminApp({ state, dispatch }: { state: AbsensiState; dispatch: (
             })}
           </ul>
         </nav>
-        <p className="hidden px-5 pt-4 text-xs text-fg-muted lg:block">
+        <p data-demo-chrome className="hidden px-6 pt-5 text-xs text-fg-muted lg:block">
           Di Teng! asli juga ada: Jadwal, Lokasi &amp; QR, Metode absensi, Shift, Cuti &amp; libur, Alur persetujuan, Karyawan, Import/Export.
         </p>
       </aside>
 
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-6">
-        {view === "hari-ini" && <HariIni state={state} goApprovals={() => setView("persetujuan")} />}
-        {view === "kehadiran" && <Kehadiran state={state} />}
-        {view === "persetujuan" && <Persetujuan state={state} dispatch={dispatch} />}
-      </main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex min-h-[70px] items-center gap-3 border-b border-teng-line bg-bg px-4 sm:px-8">
+          <span className="lg:hidden">
+            <TengWordmark />
+          </span>
+          <span className="flex-1" />
+          <button
+            type="button"
+            onClick={() => setView("persetujuan")}
+            className="relative inline-flex size-11 items-center justify-center rounded-teng border border-teng-line bg-bg text-teng-dark hover:bg-teng-soft"
+            aria-label={`Notifikasi${pending ? `, ${pending} menunggu` : ""}`}
+          >
+            <Bell className="size-[18px]" aria-hidden />
+            {pending > 0 && (
+              <span className="absolute -right-1.5 -top-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger px-1 text-[10px] font-bold text-white" aria-hidden>
+                {pending}
+              </span>
+            )}
+          </button>
+          <span className="flex items-center gap-2.5">
+            <Avatar name="Andi Wijaya" className="size-[35px]" />
+            <span className="hidden leading-tight sm:block">
+              <span className="block text-[13px] font-semibold text-[#262626]">Andi Wijaya</span>
+              <span className="block text-xs text-fg-muted">Admin</span>
+            </span>
+          </span>
+        </header>
+        <main className="mx-auto w-full min-w-0 max-w-[1500px] flex-1 px-4 py-6 sm:px-8 sm:py-8">
+          {view === "hari-ini" && <HariIni state={state} goApprovals={() => setView("persetujuan")} />}
+          {view === "kehadiran" && <Kehadiran state={state} />}
+          {view === "persetujuan" && <Persetujuan state={state} dispatch={dispatch} />}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function PageTitle({ title, sub }: { title: string; sub?: string }) {
+  return (
+    <div>
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-teng-navy">Admin</p>
+      <h1 className="mt-1 text-2xl font-bold tracking-tight text-[#262626] sm:text-[30px] sm:leading-tight">{title}</h1>
+      {sub && <p className="mt-1 text-[13px] text-fg-muted">{sub}</p>}
     </div>
   );
 }
@@ -99,12 +140,12 @@ export function AdminApp({ state, dispatch }: { state: AbsensiState; dispatch: (
 
 function Stat({ label, value, icon: Icon, tone }: { label: string; value: number; icon: typeof Users; tone?: string }) {
   return (
-    <TCard className="p-4">
+    <TCard className="border-t-4 border-t-teng-navy p-4">
       <div className="flex items-center justify-between">
-        <p className="text-xs text-fg-muted">{label}</p>
+        <p className="text-xs font-semibold text-[#333]">{label}</p>
         <Icon className={cn("size-4", tone ?? "text-fg-muted")} aria-hidden />
       </div>
-      <p className="mt-1 text-2xl font-bold tabular-nums">{value}</p>
+      <p className="mt-1 text-[27px] font-bold leading-normal tabular-nums text-[#262626]">{value}</p>
     </TCard>
   );
 }
@@ -115,7 +156,7 @@ function AttendanceRows({ state, date, showOut }: { state: AbsensiState; date: s
     <div className="overflow-x-auto rounded-teng border border-teng-line/60 bg-bg">
       <table className="w-full min-w-[680px] text-sm">
         <caption className="sr-only">Kehadiran {longDate.format(d(date))}</caption>
-        <thead className="bg-teng-soft text-left text-xs text-teng-navy">
+        <thead className="bg-teng-dark text-left text-xs text-white">
           <tr>
             <th scope="col" className="px-4 py-3 font-semibold">Karyawan</th>
             <th scope="col" className="px-4 py-3 font-semibold">Jadwal</th>
@@ -132,14 +173,14 @@ function AttendanceRows({ state, date, showOut }: { state: AbsensiState; date: s
             const day: Day | undefined = findDay(state.days, e.id, date);
             const status = day?.status ?? null;
             return (
-              <tr key={e.id} className={cn("border-t border-border", e.id === state.meId && "bg-highlight/10")}>
+              <tr key={e.id} className={cn("border-t border-teng-line even:bg-[#fafafa]", e.id === state.meId && "!bg-highlight/10")}>
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-2.5">
                     <Avatar name={e.name} className="size-8" />
                     <div>
                       <p className="font-semibold">
                         {e.name}
-                        {e.id === state.meId && <span className="ml-1.5 text-[11px] font-semibold text-warning">(Anda di demo)</span>}
+                        {e.id === state.meId && <span data-demo-chrome className="ml-1.5 text-[11px] font-semibold text-warning">(Anda di demo)</span>}
                       </p>
                       <p className="text-xs text-fg-muted">{e.title}</p>
                     </div>
@@ -181,10 +222,7 @@ function HariIni({ state, goApprovals }: { state: AbsensiState; goApprovals: () 
 
   return (
     <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-bold">Hari ini</h1>
-        <p className="text-sm text-fg-muted">{longDate.format(new Date())}</p>
-      </div>
+      <PageTitle title="Hari ini" sub={longDate.format(new Date())} />
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-5">
         <Stat label="Terjadwal" value={state.employees.length} icon={Users} />
         <Stat label="Sudah masuk" value={checkedIn} icon={UserCheck} tone="text-success" />
@@ -237,10 +275,7 @@ function Kehadiran({ state }: { state: AbsensiState }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-bold">Kehadiran</h1>
-          <p className="text-sm text-fg-muted">{longDate.format(d(date))}</p>
-        </div>
+        <PageTitle title="Kehadiran" sub={longDate.format(d(date))} />
         <label className="flex flex-col gap-1 text-sm font-semibold">
           Tanggal
           <input type="date" value={date} max={t} onChange={(e) => e.target.value && setDate(e.target.value)} className={cn(tInput, "w-auto py-2")} />
@@ -267,7 +302,7 @@ function Persetujuan({ state, dispatch }: { state: AbsensiState; dispatch: (a: A
 
   return (
     <div className="space-y-5">
-      <h1 className="text-xl font-bold">Persetujuan</h1>
+      <PageTitle title="Persetujuan" />
       <div role="tablist" aria-label="Status pengajuan" className="flex gap-1 border-b border-border">
         {(
           [
@@ -329,7 +364,7 @@ function RequestCard({ state, r, dispatch }: { state: AbsensiState; r: Request; 
           <div>
             <p className="font-semibold">
               {emp.name}
-              {r.employeeId === state.meId && <span className="ml-1.5 text-[11px] font-semibold text-warning">(Anda di demo)</span>}
+              {r.employeeId === state.meId && <span data-demo-chrome className="ml-1.5 text-[11px] font-semibold text-warning">(Anda di demo)</span>}
             </p>
             <p className="text-xs text-fg-muted">
               {emp.title} · diajukan {stamp.format(new Date(r.createdAt))}

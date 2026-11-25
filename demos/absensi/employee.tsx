@@ -466,7 +466,7 @@ function Riwayat({ state, dispatch }: { state: AbsensiState; dispatch: (a: Absen
       },
     });
     setCorrecting(null);
-    toast("Koreksi dikirim ke Admin PT");
+    toast("Koreksi dikirim ke Admin");
   }
 
   return (
@@ -556,7 +556,7 @@ function Riwayat({ state, dispatch }: { state: AbsensiState; dispatch: (a: Absen
           <div className="mt-4 border-t border-border pt-3">
             {pendingCorrection ? (
               <p className="text-sm text-warning">
-                Koreksi {pendingCorrection.correction?.field === "in" ? "masuk" : "pulang"} ke {pendingCorrection.correction?.time.replace(":", ".")} sedang menunggu Admin PT.
+                Koreksi {pendingCorrection.correction?.field === "in" ? "masuk" : "pulang"} ke {pendingCorrection.correction?.time.replace(":", ".")} sedang menunggu Admin.
               </p>
             ) : correcting ? (
               <form onSubmit={submitCorrection} className="space-y-3">
@@ -634,7 +634,7 @@ function Pengajuan({ requests, onApply }: { requests: Request[]; onApply: () => 
                 )}
                 {r.decisionNote && (
                   <p className="mt-2 rounded-teng bg-surface px-3 py-2 text-xs">
-                    <span className="font-semibold">Catatan Admin PT:</span> {r.decisionNote}
+                    <span className="font-semibold">Catatan Admin:</span> {r.decisionNote}
                   </p>
                 )}
               </TCard>
@@ -671,7 +671,7 @@ function ApplyLeave({ meId, dispatch, onDone }: { meId: string; dispatch: (a: Ab
       type: "request/create",
       request: { id: newId(), employeeId: meId, type, from, to, reason, attachment: file, status: "pending", createdAt: new Date().toISOString() },
     });
-    toast("Pengajuan dikirim ke Admin PT");
+    toast("Pengajuan dikirim ke Admin");
     onDone();
   }
 
@@ -679,7 +679,7 @@ function ApplyLeave({ meId, dispatch, onDone }: { meId: string; dispatch: (a: Ab
     <form onSubmit={submit} noValidate className="space-y-4">
       <div>
         <h1 className="text-lg font-bold">Ajukan izin</h1>
-        <p className="text-sm text-fg-muted">Diperiksa Admin PT</p>
+        <p className="text-sm text-fg-muted">Diperiksa Admin</p>
       </div>
       <TCard className="space-y-4 p-4">
         <TField label="Jenis" htmlFor="lv-type">

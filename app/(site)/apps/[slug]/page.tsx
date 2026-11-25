@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { Check, CheckCircle2, PlayCircle } from "lucide-react";
-import { apps, getApp, formatIdr, industryLabel, categoryLabel } from "@/content/apps";
+import { apps, getApp, formatIdr, categoryLabel } from "@/content/apps";
 import { AppIcon, appVisual } from "@/components/ui/app-icon";
 import { Badge } from "@/components/ui/badge";
-import { ButtonLink } from "@/components/ui/button";
+import { ButtonLink, buttonClasses } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AppCard } from "@/components/site/app-card";
 import { BrowserFrame, HeroComposition, PhoneFrame, PlaceholderPreview } from "@/components/site/app-preview";
@@ -83,7 +84,6 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                 Minta penawaran
               </ButtonLink>
             </div>
-            <p className="mt-6 text-sm text-fg-muted">Cocok untuk: {app.industries.map((i) => industryLabel[i]).join(", ")}</p>
           </div>
 
           {app.media ? (
@@ -140,7 +140,6 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <h2 className="text-xl font-bold">Lihat tampilannya</h2>
-                <p className="mt-1 text-sm text-fg-muted">Diambil langsung dari demo {app.shortName}.</p>
               </div>
               {live && (
                 <ButtonLink href={`/apps/${app.slug}/demo`} variant="secondary">
@@ -175,10 +174,11 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
       )}
 
       {/* Benefits */}
-      <section className="bg-ink text-on-ink">
-        <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6">
+      <section className="overflow-hidden bg-ink text-on-ink">
+        <div className={app.media?.illustration ? "mx-auto grid max-w-[1200px] gap-8 px-4 pt-16 sm:px-6 lg:grid-cols-[1.4fr_1fr]" : "mx-auto max-w-[1200px] px-4 py-16 sm:px-6"}>
+          <div className={app.media?.illustration ? "lg:pb-16" : undefined}>
           <h2 className="text-xl font-bold">Manfaat untuk bisnis Anda</h2>
-          <ul className="mt-8 grid gap-8 md:grid-cols-3">
+          <ul className={app.media?.illustration ? "mt-8 grid gap-8 sm:grid-cols-2" : "mt-8 grid gap-8 md:grid-cols-3"}>
             {app.benefits.map((b) => (
               <li key={b.title}>
                 <Check className="size-6 text-accent-on-ink" aria-hidden />
@@ -187,16 +187,25 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
               </li>
             ))}
           </ul>
+          </div>
+          {app.media?.illustration && (
+            // Bottom-aligned: the arm runs off the section edge.
+            <Image src={app.media.illustration} alt={`Tangan memegang ponsel yang membuka ${app.name}`} width={610} height={720} className="mx-auto -mb-px w-64 self-end sm:w-80" />
+          )}
         </div>
       </section>
 
       {/* Pricing + form */}
-      <section id="penawaran" className="mx-auto grid max-w-[1200px] scroll-mt-20 gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.3fr]">
+      <section
+        id="penawaran"
+        // One plan (or none): plan and quote card side by side; two plans: plans in a row, quote card below.
+        className={`mx-auto grid max-w-[1200px] scroll-mt-20 gap-8 px-4 py-16 sm:px-6 ${(app.pricing?.length ?? 0) < 2 ? "lg:grid-cols-2" : ""}`}
+      >
         <div>
           <h2 className="text-xl font-bold">Harga & penawaran</h2>
           {app.pricing ? (
             <>
-              <div className={app.pricing.length > 1 ? "mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-1" : "mt-6"}>
+              <div className={app.pricing.length > 1 ? "mt-6 grid gap-5 md:grid-cols-2" : "mt-6"}>
                 {app.pricing.map((plan) => {
                   const discount =
                     plan.priceIdr && plan.compareAtIdr && plan.compareAtIdr > plan.priceIdr
@@ -205,7 +214,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                   return (
                     <Card
                       key={plan.plan}
-                      className={plan.featured ? "border-accent bg-accent-soft/40 p-6 ring-1 ring-accent" : "p-6"}
+                      className={plan.featured ? "flex flex-col border-accent bg-accent-soft/40 p-6 ring-1 ring-accent sm:p-8" : "flex flex-col p-6 sm:p-8"}
                     >
                       <div className="flex items-center justify-between gap-3">
                         <p className="text-sm font-bold uppercase tracking-wide text-accent">{plan.plan}</p>
@@ -238,7 +247,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                         {plan.summary && <p className="mt-2 text-sm text-fg-muted">{plan.summary}</p>}
                       </div>
 
-                      <ul className="mt-5 space-y-2.5 border-t border-border pt-5">
+                      <ul className="mt-6 space-y-3 border-t border-border pt-6">
                         {plan.items.map((i) => (
                           <li key={i} className="flex items-start gap-2.5 text-sm">
                             <span className="mt-px inline-flex size-4.5 shrink-0 items-center justify-center rounded-full bg-accent-soft">
@@ -249,11 +258,11 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                         ))}
                       </ul>
 
-                      {(plan.priceIdr === null || plan.priceFrom) && (
-                        <a href="#form-penawaran" className="mt-5 inline-block text-sm font-semibold text-accent hover:underline">
-                          Minta penawaran harga →
+                      <div className="mt-auto pt-7">
+                        <a href="#form-penawaran" className={buttonClasses(plan.featured ? "primary" : "secondary", "md", "w-full")}>
+                          {plan.priceIdr === null || plan.priceFrom ? "Minta penawaran harga" : `Pilih ${plan.plan}`}
                         </a>
-                      )}
+                      </div>
                     </Card>
                   );
                 })}
@@ -266,12 +275,17 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             </p>
           )}
         </div>
-        <Card id="form-penawaran" className="scroll-mt-24 p-6 sm:p-8">
-          <h3 className="text-lg font-bold">Minta penawaran {app.shortName}</h3>
-          <p className="mt-1 text-sm text-fg-muted">Kami hubungi lewat WhatsApp atau email dalam 1 hari kerja.</p>
-          <div className="mt-6">
-            <WhatsAppCta text={`Halo Karsa, saya ingin minta penawaran ${app.name}.`} />
+        <Card id="form-penawaran" className={`${(app.pricing?.length ?? 0) < 2 ? "self-start lg:mt-[52px]" : ""} grid scroll-mt-24 items-center gap-6 overflow-hidden p-6 sm:p-8 md:grid-cols-[1fr_auto]`}>
+          <div className="max-w-md">
+            <h3 className="text-lg font-bold">Minta penawaran {app.shortName}</h3>
+            <p className="mt-1 text-sm text-fg-muted">Ceritakan kebutuhan usaha Anda. Kami kirim penawaran lewat WhatsApp atau email.</p>
+            <div className="mt-6">
+              <WhatsAppCta text={`Halo Karsa, saya ingin minta penawaran ${app.name}.`} />
+            </div>
           </div>
+          {app.media?.character && (
+            <Image src={app.media.character} alt={`Karyawan menunjuk layar ${app.name} di ponsel`} width={580} height={540} className="mx-auto hidden w-72 md:block lg:w-80" />
+          )}
         </Card>
       </section>
 

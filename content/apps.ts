@@ -20,7 +20,9 @@ export type PricePlan = {
 export type Shot = { src: string; alt: string; w: number; h: number; kind: "desktop" | "phone"; caption?: string };
 
 /** Real screenshots of our own demos (replica/capture-product-shots.js). Apps without media get an abstract preview. */
-export type AppMedia = { hero: Shot; heroPhone?: Shot; gallery: Shot[] };
+/** `illustration`: person-with-phone art shown beside the benefits (public/illustrations). */
+/** `character`: person pointing at the app on a phone, shown in the quote card. */
+export type AppMedia = { hero: Shot; heroPhone?: Shot; gallery: Shot[]; illustration?: string; character?: string };
 
 const desk = (file: string, alt: string, caption?: string): Shot => ({ src: `/screens/${file}`, alt, w: 1600, h: 1000, kind: "desktop", caption });
 const phone = (file: string, alt: string, caption?: string): Shot => ({ src: `/screens/${file}`, alt, w: 488, h: 1001, kind: "phone", caption });
@@ -213,11 +215,11 @@ const catalog: AppContent[] = [
   {
     slug: "absensi",
     brand: "Teng!",
-    name: "Teng! Absensi",
+    name: "Teng! Absen",
     shortName: "Absensi",
     tagline: "Absen selfie + GPS dari ponsel, rekap siap payroll.",
     description:
-      "Karyawan absen masuk dan pulang dengan selfie yang dicocokkan ke wajah terdaftar, atau scan QR kantor, keduanya dengan verifikasi GPS. Izin, sakit, cuti, visit, dan koreksi diajukan dari ponsel lalu disetujui Admin PT.",
+      "Karyawan absen masuk dan pulang dengan selfie yang dicocokkan ke wajah terdaftar, atau scan QR kantor, keduanya dengan verifikasi GPS. Izin, sakit, cuti, visit, dan koreksi diajukan dari ponsel lalu disetujui Admin.",
     category: "sdm",
     industries: ["retail", "fnb", "distribusi", "manufaktur", "jasa"],
     features: [
@@ -225,8 +227,8 @@ const catalog: AppContent[] = [
       { title: "QR kantor + GPS", body: "Alternatif tanpa selfie: karyawan scan QR dinamis di kantor. Bisa diaktifkan atau dimatikan per perusahaan." },
       { title: "Shift, jadwal & multi-lokasi", body: "Atur shift, toleransi telat, dan lokasi kerja dengan radius. Karyawan hanya bisa absen sesuai jadwalnya." },
       { title: "Izin, sakit & cuti", body: "Diajukan dari ponsel. Izin sakit wajib melampirkan surat dokter, diambil dari kamera atau file." },
-      { title: "Visit dengan foto lokasi", body: "Karyawan lapangan mencatat titik kunjungan dengan foto, lalu Admin PT menyetujuinya menjadi rekap Visit." },
-      { title: "Koreksi, lembur & persetujuan", body: "Lupa absen pulang? Ajukan koreksi. Admin PT dan atasan menyetujui dari inbox Persetujuan." },
+      { title: "Visit dengan foto lokasi", body: "Karyawan lapangan mencatat titik kunjungan dengan foto, lalu Admin menyetujuinya menjadi rekap Visit." },
+      { title: "Koreksi, lembur & persetujuan", body: "Lupa absen pulang? Ajukan koreksi. Admin dan atasan menyetujui dari inbox Persetujuan." },
       { title: "Tutup buku & ekspor payroll", body: "Kunci periode agar data tidak berubah, lalu ekspor rekap kehadiran dan payroll ke Excel." },
       { title: "Privasi sesuai UU PDP", body: "Persetujuan data wajah, retensi foto otomatis 90 hari, dan permintaan data pribadi langsung dari aplikasi." },
     ],
@@ -267,26 +269,27 @@ const catalog: AppContent[] = [
         featured: true,
       },
     ],
-    pricingNote: "Sudah pakai Basic? Upgrade ke Pro kapan saja.",
     demo: {
       status: "live",
       highlights: [
         "Absen masuk/pulang sebagai karyawan (kamera & GPS disimulasikan)",
         "Ajukan izin, sakit, atau cuti",
-        "Pindah ke Admin PT: pantau Hari ini & setujui pengajuan",
+        "Pindah ke Admin: pantau Hari ini & setujui pengajuan",
         "Riwayat kalender & ajukan koreksi",
       ],
     },
     media: {
-      hero: desk("teng-admin-today.jpg", "Dashboard Admin PT Teng!: kehadiran hari ini per karyawan dengan jam masuk, metode, lokasi, dan status"),
+      hero: desk("teng-admin-today.jpg", "Dashboard Admin Teng!: kehadiran hari ini per karyawan dengan jam masuk, metode, lokasi, dan status"),
       heroPhone: phone("teng-employee-home.jpg", "Beranda karyawan Teng! di ponsel dengan tombol absen dan status hari ini"),
       gallery: [
         phone("teng-employee-home.jpg", "Beranda karyawan Teng!", "Karyawan: absen selfie atau QR dari ponsel"),
         phone("teng-employee-history.jpg", "Kalender riwayat kehadiran karyawan", "Riwayat kalender & koreksi absen"),
         phone("teng-employee-requests.jpg", "Daftar pengajuan izin, sakit, dan koreksi", "Pengajuan izin, sakit, cuti"),
-        desk("teng-admin-today.jpg", "Dashboard Admin PT: kehadiran hari ini", "Admin PT: kehadiran hari ini, real time"),
-        desk("teng-admin-approvals.jpg", "Inbox persetujuan Admin PT", "Admin PT: setujui atau tolak pengajuan"),
+        desk("teng-admin-today.jpg", "Dashboard Admin: kehadiran hari ini", "Admin: kehadiran hari ini, real time"),
+        desk("teng-admin-approvals.jpg", "Inbox persetujuan Admin", "Admin: setujui atau tolak pengajuan"),
       ],
+      illustration: "/illustrations/teng-hand-phone.svg",
+      character: "/illustrations/teng-person-phone.svg",
     },
     related: ["crm", "pos"],
   },

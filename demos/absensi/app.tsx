@@ -18,7 +18,7 @@ type Role = "employee" | "admin";
 const steps = [
   "Sebagai Karyawan, tekan Absen masuk (kamera & GPS disimulasikan).",
   "Buka Pengajuan → Ajukan izin. Untuk Sakit, lampirkan file apa saja.",
-  "Pindah ke Admin PT: lihat diri Anda di tabel Hari ini, lalu setujui pengajuan di Persetujuan.",
+  "Pindah ke Admin: lihat diri Anda di tabel Hari ini, lalu setujui pengajuan di Persetujuan.",
   "Kembali ke Karyawan: status pengajuan sudah berubah.",
 ];
 
@@ -33,7 +33,7 @@ function AbsensiDemo() {
   const me = state.employees.find((e) => e.id === state.meId)!;
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-surface text-fg [font-family:Poppins,var(--font-sans)]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-surface text-fg [font-family:var(--font-poppins),var(--font-sans)]">
       {/* Demo bar */}
       <div data-demo-chrome className="z-30 flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 bg-highlight px-3 py-2 text-on-highlight sm:px-5">
         <Link href="/apps/absensi" className="inline-flex items-center gap-1 text-xs font-semibold hover:underline" aria-label="Keluar dari demo">
@@ -47,7 +47,7 @@ function AbsensiDemo() {
           {(
             [
               ["employee", `Karyawan · ${me.name.split(" ")[0]}`],
-              ["admin", "Admin PT"],
+              ["admin", "Admin"],
             ] as const
           ).map(([id, label]) => (
             <button

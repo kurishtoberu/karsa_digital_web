@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import type { DayStatus, RequestStatus } from "./model";
@@ -76,7 +77,7 @@ export function TButton({ variant = "primary", block, className, ...rest }: TBtn
 }
 
 export function TCard({ className, ...rest }: ComponentProps<"div">) {
-  return <div className={cn("rounded-teng border border-teng-line/60 bg-bg", className)} {...rest} />;
+  return <div className={cn("rounded-teng border border-teng-line bg-bg", className)} {...rest} />;
 }
 
 export const tInput =
@@ -114,9 +115,9 @@ export function Avatar({ name, className }: { name: string; className?: string }
 
 export function TengWordmark({ onDark = false }: { onDark?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-lg font-bold", onDark ? "text-white" : "text-teng-navy")}>
-      <span className={cn("size-2.5 rounded-full", onDark ? "bg-highlight" : "bg-teng-navy")} aria-hidden />
-      Teng!
+    <span className={cn("inline-flex items-center gap-2 text-lg font-bold tracking-tight", onDark ? "text-white" : "text-[#262626]")}>
+      <Image src="/apps/teng-mark.png" alt="" width={28} height={28} className="size-7" />
+      Teng! Absen
     </span>
   );
 }

@@ -10,9 +10,9 @@
   --k-border-input: #7c8a94;
   --k-text: #0e1a22;
   --k-text-muted: #51606b;
-  --k-accent: #0b6b66;
-  --k-accent-hover: #08524e;
-  --k-accent-soft: #e3f3f1;
+  --k-accent: #0a66c2;
+  --k-accent-hover: #0b4f9c;
+  --k-accent-soft: #e8f1fc;
   --k-on-accent: #ffffff;
   --k-highlight: #f2b134;
   --k-on-highlight: #1f1600;
@@ -20,7 +20,7 @@
   --k-ink-2: #13303f;
   --k-on-ink: #f2f6f8;
   --k-on-ink-muted: #a9b8c2;
-  --k-accent-on-ink: #5fd3c6;
+  --k-accent-on-ink: #6cb4ff;
   --k-danger: #b42318;
   --k-danger-soft: #fdecea;
   --k-success: #137a47;
@@ -31,12 +31,12 @@
   --k-app-crm: #6d3fd6;
   --k-app-pos: #c2410c;
   --k-app-wms: #0e7490;
-  --k-app-absensi: #183153;
+  --k-app-absensi: #0a66c2;
   /* Teng! product brand (Absensi demo only) */
-  --k-teng-navy: #183153;
-  --k-teng-dark: #0f2238;
-  --k-teng-soft: #e3e9f2;
-  --k-teng-line: #b9c7db;
+  --k-teng-navy: #0a66c2;
+  --k-teng-dark: #083d7a;
+  --k-teng-soft: #e8f1fc;
+  --k-teng-line: #e0e0e0;
 }
 
 @theme inline {
