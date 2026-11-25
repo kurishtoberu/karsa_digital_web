@@ -48,3 +48,7 @@ next-env.d.ts
 # Screenshots from replica runs (regenerable; screens/ holds third-party site captures)
 /replica/screens/
 /replica/clone-screens/
+
+# Original illustration PNGs (1–1.5 MB each); the site ships trimmed WebP copies from public/illustrations
+/replica/illustrations/source/
+/ChatGPT Image *.png

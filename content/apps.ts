@@ -20,9 +20,8 @@ export type PricePlan = {
 export type Shot = { src: string; alt: string; w: number; h: number; kind: "desktop" | "phone"; caption?: string };
 
 /** Real screenshots of our own demos (replica/capture-product-shots.js). Apps without media get an abstract preview. */
-/** `illustration`: person-with-phone art shown beside the benefits (public/illustrations). */
-/** `character`: person pointing at the app on a phone, shown in the quote card. */
-export type AppMedia = { hero: Shot; heroPhone?: Shot; gallery: Shot[]; illustration?: string; character?: string };
+type Illustration = Pick<Shot, "src" | "w" | "h">;
+export type AppMedia = { hero: Shot; heroPhone?: Shot; gallery: Shot[]; illustration?: Illustration; character?: Illustration };
 
 const desk = (file: string, alt: string, caption?: string): Shot => ({ src: `/screens/${file}`, alt, w: 1600, h: 1000, kind: "desktop", caption });
 const phone = (file: string, alt: string, caption?: string): Shot => ({ src: `/screens/${file}`, alt, w: 488, h: 1001, kind: "phone", caption });
@@ -94,6 +93,8 @@ const catalog: AppContent[] = [
         desk("ringkasin-summary.jpg", "Ringkasan Ringkasin!", "Ringkasan: sisa kas, arus uang, dan anggaran yang perlu dicek"),
         desk("ringkasin-data.jpg", "Form catat laporan dan riwayat laporan", "Data: staf mencatat uang masuk, uang keluar, dan hasil kerja"),
       ],
+      illustration: { src: "/illustrations/finance-analysis.webp", w: 960, h: 596 },
+      character: { src: "/illustrations/analytics-team.webp", w: 960, h: 523 },
     },
     productUrl: ringkasinUrl?.startsWith("https://") ? ringkasinUrl : undefined,
     related: ["inventory", "absensi"],
@@ -140,6 +141,7 @@ const catalog: AppContent[] = [
         desk("inventory-products.jpg", "Daftar produk dengan stok, batas minimum, dan status", "Produk: stok, minimum, dan aksi masuk/keluar per baris"),
         desk("inventory-movements.jpg", "Riwayat pergerakan stok masuk, keluar, dan penyesuaian", "Pergerakan stok: setiap perubahan tercatat"),
       ],
+      illustration: { src: "/illustrations/inventory-warehouse.webp", w: 960, h: 548 },
     },
     related: ["wms", "pos"],
   },
@@ -288,8 +290,6 @@ const catalog: AppContent[] = [
         desk("teng-admin-today.jpg", "Dashboard Admin: kehadiran hari ini", "Admin: kehadiran hari ini, real time"),
         desk("teng-admin-approvals.jpg", "Inbox persetujuan Admin", "Admin: setujui atau tolak pengajuan"),
       ],
-      illustration: "/illustrations/teng-hand-phone.svg",
-      character: "/illustrations/teng-person-phone.svg",
     },
     related: ["crm", "pos"],
   },

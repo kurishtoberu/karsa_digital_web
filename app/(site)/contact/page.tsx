@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Card } from "@/components/ui/card";
 import { WhatsAppCta } from "@/components/site/whatsapp-cta";
@@ -17,6 +18,7 @@ export default function ContactPage() {
         <p className="mt-3 text-fg-muted">
           Ceritakan kebutuhan Anda. Kami bantu pilih aplikasi yang pas, tunjukkan demo terpandu, dan kirim penawaran.
         </p>
+        <Image src="/illustrations/customer-support.webp" alt="" width={960} height={517} className="mt-10 w-full max-w-md" />
       </div>
       <Card className="p-6 sm:p-8">
         <h2 className="text-lg font-bold">Minta demo atau penawaran</h2>

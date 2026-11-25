@@ -13,9 +13,9 @@ import Link from "next/link";
 const industries: Industry[] = ["retail", "fnb", "distribusi", "manufaktur", "jasa"];
 
 const steps = [
-  { icon: MousePointerClick, title: "Coba demo", body: "Buka aplikasi dengan data contoh. Tanpa daftar, tanpa kartu kredit." },
-  { icon: MessagesSquare, title: "Konsultasi", body: "Ceritakan proses bisnis Anda. Kami sarankan aplikasi dan alur yang pas." },
-  { icon: Rocket, title: "Implementasi", body: "Kami siapkan data awal, melatih tim Anda, dan mendampingi sampai berjalan." },
+  { icon: MousePointerClick, title: "Coba demo", body: "Buka aplikasi dengan data contoh. Tanpa daftar, tanpa kartu kredit.", image: "/illustrations/try-demo.webp", height: 597 },
+  { icon: MessagesSquare, title: "Konsultasi", body: "Ceritakan proses bisnis Anda. Kami sarankan aplikasi dan alur yang pas.", image: "/illustrations/consultation.webp", height: 643 },
+  { icon: Rocket, title: "Implementasi", body: "Kami siapkan data awal, melatih tim Anda, dan mendampingi sampai berjalan.", image: "/illustrations/onboarding.webp", height: 572 },
 ];
 
 export default function HomePage() {
@@ -179,6 +179,7 @@ export default function HomePage() {
         <ol className="mt-10 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="rounded-lg border border-border p-6">
+              <Image src={s.image} alt="" width={960} height={s.height} className="mb-5 aspect-[16/10] w-full rounded-md bg-accent-soft/40 object-contain p-2" />
               <div className="flex items-center gap-3">
                 <span className="flex size-10 items-center justify-center rounded-md bg-accent-soft text-accent">
                   <s.icon className="size-5" aria-hidden />
@@ -207,7 +208,7 @@ export default function HomePage() {
             </ButtonLink>
           </div>
           </div>
-          <Image src="/illustrations/teng-hand-phone.svg" alt="Tangan memegang ponsel yang membuka demo Teng! Absen" width={610} height={720} className="hidden w-56 self-end pt-8 lg:mr-16 lg:block" />
+          <Image src="/illustrations/demo-launch.webp" alt="" width={960} height={720} className="hidden w-80 self-center lg:mr-12 lg:block" />
         </div>
       </section>
     </>

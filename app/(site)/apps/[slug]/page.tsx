@@ -189,8 +189,8 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
           </ul>
           </div>
           {app.media?.illustration && (
-            // Bottom-aligned: the arm runs off the section edge.
-            <Image src={app.media.illustration} alt={`Tangan memegang ponsel yang membuka ${app.name}`} width={610} height={720} className="mx-auto -mb-px w-64 self-end sm:w-80" />
+            <Image src={app.media.illustration.src} alt="" width={app.media.illustration.w} height={app.media.illustration.h}
+              className="mx-auto w-full max-w-sm self-center pb-12 lg:max-w-md" />
           )}
         </div>
       </section>
@@ -284,7 +284,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
             </div>
           </div>
           {app.media?.character && (
-            <Image src={app.media.character} alt={`Karyawan menunjuk layar ${app.name} di ponsel`} width={580} height={540} className="mx-auto hidden w-72 md:block lg:w-80" />
+            <Image src={app.media.character.src} alt="" width={app.media.character.w} height={app.media.character.h} className="mx-auto hidden w-72 md:block lg:w-96" />
           )}
         </Card>
       </section>

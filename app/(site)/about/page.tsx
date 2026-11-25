@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { ArrowRight, Eye, Handshake, Layers, MapPin, ShieldCheck, Sprout } from "lucide-react";
 import { apps, industryLabel } from "@/content/apps";
@@ -51,6 +52,7 @@ export default function AboutPage() {
         <div>
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Cerita kami</p>
           <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Karsa berarti niat yang kuat</h2>
+          <Image src="/illustrations/team.webp" alt="" width={960} height={732} className="mt-8 w-full max-w-sm" />
         </div>
         <div className="space-y-4 text-fg-muted sm:text-lg">
           <p>
@@ -98,8 +100,13 @@ export default function AboutPage() {
       {/* Commitments */}
       <section className="border-t border-border bg-surface">
         <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Komitmen kami</p>
-          <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Bersama Anda setelah aplikasi dipasang</h2>
+          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Komitmen kami</p>
+              <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Bersama Anda setelah aplikasi dipasang</h2>
+            </div>
+            <Image src="/illustrations/implementation-support.webp" alt="" width={960} height={693} className="w-64 self-center md:w-80" />
+          </div>
           <ul className="mt-10 grid gap-8 md:grid-cols-3">
             {commitments.map((c) => (
               <li key={c.title} className="flex gap-4">
