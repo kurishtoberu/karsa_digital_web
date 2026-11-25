@@ -14,6 +14,7 @@ export const company = {
 };
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "");
+export const siteDescription = "Coba demo aplikasi Karsa Digital Nusantara. Pantau arus uang dengan Ringkasin!, kelola stok dengan Karsa Inventory, dan catat kehadiran dengan Teng! Absen.";
 
 export function whatsappLink(text: string) {
   return `https://wa.me/${company.whatsapp}?text=${encodeURIComponent(text)}`;

@@ -1,8 +1,10 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { ArrowRight, CheckCircle2, MousePointerClick, MessagesSquare, Rocket } from "lucide-react";
 import { HeroComposition } from "@/components/site/app-preview";
 import { HeroCarousel } from "@/components/site/hero-carousel";
 import { apps, industryLabel, type Industry } from "@/content/apps";
+import { company, siteDescription, siteUrl } from "@/content/company";
 import { AppCard } from "@/components/site/app-card";
 import { AppIcon } from "@/components/ui/app-icon";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +14,18 @@ import Link from "next/link";
 
 const industries: Industry[] = ["retail", "fnb", "distribusi", "manufaktur", "jasa"];
 
+export const metadata: Metadata = {
+  alternates: siteUrl ? { canonical: `${siteUrl}/` } : undefined,
+  openGraph: {
+    siteName: company.name,
+    title: `${company.name}: Aplikasi Bisnis Siap Coba`,
+    description: siteDescription,
+    url: siteUrl ? `${siteUrl}/` : undefined,
+    locale: "id_ID",
+    type: "website",
+  },
+};
+
 const steps = [
   { icon: MousePointerClick, title: "Coba demo", body: "Buka aplikasi dengan data contoh. Tanpa daftar, tanpa kartu kredit.", image: "/illustrations/try-demo.webp", height: 597 },
   { icon: MessagesSquare, title: "Konsultasi", body: "Ceritakan proses bisnis Anda. Kami sarankan aplikasi dan alur yang pas.", image: "/illustrations/consultation.webp", height: 643 },
@@ -20,8 +34,17 @@ const steps = [
 
 export default function HomePage() {
   const showcase = apps.filter((a) => a.media && a.demo.status === "live");
+  const home = siteUrl ? `${siteUrl}/` : null;
+  const searchMetadata = home && {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", name: company.name, alternateName: "Karsa Digital", url: home },
+      { "@type": "Organization", name: company.name, url: home, logo: `${home}icon.png`, description: siteDescription },
+    ],
+  };
   return (
     <>
+      {searchMetadata && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(searchMetadata).replace(/</g, "\\u003c") }} />}
       {/* Hero */}
       <section className="relative overflow-hidden bg-ink text-on-ink">
         <div className="pointer-events-none absolute -right-40 -top-40 size-[36rem] rounded-full bg-accent/30 blur-3xl" aria-hidden />

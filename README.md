@@ -38,7 +38,9 @@ Nilai di `.env.production` ditanam ke HTML saat build. Jika nomor atau domain be
 - Klik tombol WhatsApp dan pastikan nomor tujuannya benar.
 - Buka alamat yang tidak ada, misalnya `/tes-404/`. Harus muncul halaman 404 Karsa.
 - Buka `/sitemap.xml` dan `/robots.txt`. Domain di dalamnya harus domain asli.
+- Buka `https://www.karsadigital.id/` dan pastikan hosting mengembalikan redirect permanen ke `https://karsadigital.id/`. Aturan di `public/.htaccess` berlaku hanya jika `www` memakai document root yang sama. Jika `www` masih mengarah ke hosting lama, atur redirect dari hosting tersebut.
 - Daftarkan `https://domain-anda/sitemap.xml` di Google Search Console.
+- Setelah redirect dan unggahan web baru aktif, gunakan **URL Inspection → Request indexing** untuk beranda utama. Google memilih sendiri favicon dan cuplikan yang tampil setelah perayapan ulang.
 
 ### Screenshot produk
 

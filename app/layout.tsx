@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import "./globals.css";
-import { siteUrl } from "@/content/company";
+import { company, siteDescription, siteUrl } from "@/content/company";
 
 // Self-hosted at build time; before this the fonts were named in CSS but never loaded, so browsers fell back to system fonts.
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
@@ -10,13 +10,12 @@ const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700
 
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
-  openGraph: { siteName: "Karsa Digital Nusantara", locale: "id_ID", type: "website" },
+  openGraph: { siteName: company.name, locale: "id_ID", type: "website" },
   title: {
     default: "Karsa Digital Nusantara: Aplikasi Bisnis Siap Coba",
     template: "%s · Karsa Digital Nusantara",
   },
-  description:
-    "Ringkasin!, Karsa Inventory, dan Teng! Absen untuk bisnis Indonesia. Coba demo aplikasi Karsa.",
+  description: siteDescription,
 };
 
 export default function RootLayout({
