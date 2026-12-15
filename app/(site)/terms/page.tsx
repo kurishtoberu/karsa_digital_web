@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProsePage } from "@/components/site/prose-page";
 import { company } from "@/content/company";
 
@@ -16,7 +17,7 @@ export default function TermsPage() {
       <h2>Harga</h2>
       <p>Harga yang tercantum adalah contoh dan dapat berubah. Penawaran resmi dikirim tertulis oleh tim kami.</p>
       <h2>Kontak</h2>
-      <p>Pertanyaan tentang ketentuan ini dapat dikirim melalui {company.email || "halaman Kontak"}.</p>
+      <p>Pertanyaan tentang ketentuan ini dapat dikirim melalui {company.email || <Link href="/contact" className="font-semibold text-accent underline">halaman Kontak</Link>}.</p>
     </ProsePage>
   );
 }

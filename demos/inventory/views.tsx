@@ -70,7 +70,7 @@ export function DashboardView({
         <StatCard label="Unit keluar 7 hari" value={nf.format(outWeek)} icon={ArrowUpFromLine} />
       </div>
 
-      <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[1.4fr_1fr]">
         <Card className="p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-bold">Pergerakan 7 hari terakhir</h2>
@@ -111,7 +111,7 @@ export function DashboardView({
         <Card className="p-5">
           <div className="flex items-center justify-between">
             <h2 className="font-bold">Stok perlu perhatian</h2>
-            <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => goTo("produk")}>
+            <button type="button" className="text-sm font-semibold text-accent hover:underline max-lg:min-h-11" onClick={() => goTo("produk")}>
               Lihat semua
             </button>
           </div>
@@ -127,7 +127,7 @@ export function DashboardView({
                       {p.stock} / min {p.min} {p.unit} · <StatusBadge p={p} />
                     </p>
                   </div>
-                  <Button size="sm" variant="secondary" onClick={() => onStockIn(p)}>
+                  <Button size="sm" variant="secondary" className="max-lg:h-11" onClick={() => onStockIn(p)}>
                     <ArrowDownToLine className="size-4" aria-hidden /> Masuk
                   </Button>
                 </li>
@@ -140,7 +140,7 @@ export function DashboardView({
       <Card className="p-5">
         <div className="flex items-center justify-between">
           <h2 className="font-bold">Aktivitas terbaru</h2>
-          <button type="button" className="text-sm font-semibold text-accent hover:underline" onClick={() => goTo("pergerakan")}>
+          <button type="button" className="text-sm font-semibold text-accent hover:underline max-lg:min-h-11" onClick={() => goTo("pergerakan")}>
             Riwayat lengkap
           </button>
         </div>
