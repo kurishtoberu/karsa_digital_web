@@ -9,9 +9,49 @@ body {
   font-family: var(--font-sans);
 }
 
+/* One ring for every control. Dark ink bands switch to the light blue: the accent blue reads only 2.5:1 on ink. */
+:root {
+  --k-focus: var(--k-accent);
+}
+
+.bg-ink {
+  --k-focus: var(--k-accent-on-ink);
+}
+
 :focus-visible {
-  outline: 2px solid var(--k-accent);
+  outline: 2px solid var(--k-focus);
   outline-offset: 2px;
+  /* `transition-colors` also animates outline-color; the ring must be there at once, not fade in. */
+  transition-property: none;
+}
+
+/* A card whose link stretches over it (after:inset-0) rings the whole card, inside its rounded edge. */
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-link:focus-visible::after {
+  outline: 2px solid var(--k-focus);
+  outline-offset: -2px;
+}
+
+/* A tab panel or picked card appears in answer to the click that chose it. */
+@keyframes k-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* The "demo interaktif" dot: three soft pulses, then it rests (nothing blinks forever). */
+@keyframes k-pulse-dot {
+  50% {
+    box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 0%, transparent);
+  }
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 45%, transparent);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

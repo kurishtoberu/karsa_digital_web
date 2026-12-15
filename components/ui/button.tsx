@@ -7,7 +7,8 @@ type Variant = "primary" | "secondary" | "ghost" | "danger" | "highlight";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-colors duration-150 ease-k disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+  // Press: a quick 0.97 squeeze that springs back. A trailing arrow steps right on hover.
+  "inline-flex items-center justify-center gap-2 rounded-md font-semibold whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 ease-spring active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_.lucide-arrow-right]:transition-transform [&_.lucide-arrow-right]:duration-200 [&_.lucide-arrow-right]:ease-spring hover:[&_.lucide-arrow-right]:translate-x-0.5";
 
 const variants: Record<Variant, string> = {
   primary: "bg-accent text-on-accent hover:bg-accent-hover",
@@ -19,7 +20,7 @@ const variants: Record<Variant, string> = {
 
 const sizes: Record<Size, string> = {
   sm: "h-8 px-3 text-sm",
-  md: "h-10 px-4 text-sm",
+  md: "h-11 px-4 text-sm sm:h-10",
   lg: "h-12 px-6 text-base",
 };
 

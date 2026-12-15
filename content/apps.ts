@@ -89,6 +89,7 @@ const catalog: AppContent[] = [
     },
     media: {
       hero: desk("ringkasin-summary.jpg", "Ringkasan Ringkasin!: sisa kas, uang masuk, uang keluar, pesanan selesai, serta anggaran dan capaian"),
+      heroPhone: phone("ringkasin-phone.jpg", "Ringkasan Ringkasin! di ponsel: sisa kas, uang masuk, uang keluar, dan pesanan selesai"),
       gallery: [
         desk("ringkasin-summary.jpg", "Ringkasan Ringkasin!", "Ringkasan: sisa kas, arus uang, dan anggaran yang perlu dicek"),
         desk("ringkasin-data.jpg", "Form catat laporan dan riwayat laporan", "Data: staf mencatat uang masuk, uang keluar, dan hasil kerja"),
@@ -136,6 +137,7 @@ const catalog: AppContent[] = [
     },
     media: {
       hero: desk("inventory-dashboard.jpg", "Dashboard Karsa Inventory: nilai persediaan, grafik pergerakan 7 hari, dan stok yang perlu dibeli ulang"),
+      heroPhone: phone("inventory-phone.jpg", "Dashboard Karsa Inventory di ponsel: jumlah produk, nilai persediaan, dan produk yang perlu dibeli ulang"),
       gallery: [
         desk("inventory-dashboard.jpg", "Dashboard Karsa Inventory", "Dashboard: nilai persediaan dan stok yang perlu dibeli ulang"),
         desk("inventory-products.jpg", "Daftar produk dengan stok, batas minimum, dan status", "Produk: stok, minimum, dan aksi masuk/keluar per baris"),

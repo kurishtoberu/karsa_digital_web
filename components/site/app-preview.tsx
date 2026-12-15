@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
 import type { AppContent, Shot } from "@/content/apps";
 import { appVisual } from "@/components/ui/app-icon";
 import { cn } from "@/lib/cn";
@@ -8,12 +10,15 @@ export function BrowserFrame({
   label,
   priority,
   sizes = "(min-width: 1024px) 640px, 100vw",
+  zoom,
   className,
 }: {
   shot: Shot;
   label?: string;
   priority?: boolean;
   sizes?: string;
+  /** Inside a link (`group`): the screen zooms 1.02 within its frame on hover. */
+  zoom?: boolean;
   className?: string;
 }) {
   return (
@@ -24,15 +29,17 @@ export function BrowserFrame({
         <span className="size-2.5 rounded-full bg-success/70" />
         {label && <span className="ml-3 truncate rounded-sm bg-bg px-2 text-[10px] font-medium text-fg-muted">{label}</span>}
       </div>
-      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes={sizes} priority={priority} className="block h-auto w-full" />
+      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes={sizes} priority={priority} className={cn("block h-auto w-full", zoom && zoomClass)} />
     </figure>
   );
 }
 
-export function PhoneFrame({ shot, priority, sizes = "240px", className }: { shot: Shot; priority?: boolean; sizes?: string; className?: string }) {
+const zoomClass = "transition-transform duration-300 ease-k group-hover:scale-[1.02]";
+
+export function PhoneFrame({ shot, priority, sizes = "240px", zoom, className }: { shot: Shot; priority?: boolean; sizes?: string; zoom?: boolean; className?: string }) {
   return (
     <figure className={cn("overflow-hidden rounded-[1.6rem] border-[6px] border-ink bg-ink shadow-pop", className)}>
-      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes={sizes} priority={priority} className="block h-auto w-full rounded-[1.1rem]" />
+      <Image src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} sizes={sizes} priority={priority} className={cn("block h-auto w-full rounded-[1.1rem]", zoom && zoomClass)} />
     </figure>
   );
 }
@@ -80,25 +87,60 @@ export function PlaceholderPreview({ app, className }: { app: AppContent; classN
   );
 }
 
-/** Browser + optional overlapping phone. */
+/**
+ * Browser + optional overlapping phone. Under `sm` the phone screen shows alone: a desktop shot shrunk to a phone's
+ * width is unreadable. With `href` the whole composition links to the demo, says so with a badge, and zooms 1.02 on hover.
+ */
 export function HeroComposition({
   desktop,
   phone,
   label,
   priority,
+  href,
   className,
 }: {
   desktop: Shot;
   phone?: Shot;
-  label?: string;
+  label: string;
   priority?: boolean;
+  href?: string;
   className?: string;
 }) {
-  return (
-    <div className={cn("relative", phone && "pb-10 pl-8 sm:pl-14", className)}>
-      <BrowserFrame shot={desktop} label={label} priority={priority} />
-      {phone && <PhoneFrame shot={phone} priority={priority} className="absolute bottom-0 left-0 w-[28%] min-w-24" sizes="(min-width: 1024px) 200px, 30vw" />}
+  const zoom = Boolean(href);
+  const body = !phone ? (
+    <div className="relative">
+      <BrowserFrame shot={desktop} label={label} priority={priority} zoom={zoom} />
+      {href && <DemoBadge className="right-2 top-[3px]" />}
     </div>
+  ) : (
+    <>
+      <div className="relative mx-auto w-[62%] max-w-60 sm:hidden">
+        <PhoneFrame shot={phone} priority={priority} sizes="60vw" zoom={zoom} />
+        {href && <DemoBadge className="-right-3 -top-3" />}
+      </div>
+      <div className="relative hidden pb-10 pl-14 sm:block">
+        <BrowserFrame shot={desktop} label={label} priority={priority} zoom={zoom} />
+        <PhoneFrame shot={phone} priority={priority} className="absolute bottom-0 left-0 w-[28%] min-w-24" sizes="(min-width: 1024px) 200px, 30vw" zoom={zoom} />
+        {href && <DemoBadge className="right-2 top-[3px]" />}
+      </div>
+    </>
+  );
+  if (!href) return <div className={cn("relative", className)}>{body}</div>;
+  return (
+    <Link href={href} aria-label={`Coba demo ${label}`} className={cn("group relative block rounded-lg", className)}>
+      {body}
+    </Link>
+  );
+}
+
+/** Tells the visitor the screen is a live demo they can open, not a picture. */
+function DemoBadge({ className }: { className?: string }) {
+  return (
+    <span className={cn("pointer-events-none absolute z-10", className)}>
+      <Badge tone="live" pulse>
+        Demo interaktif
+      </Badge>
+    </span>
   );
 }
 

@@ -87,7 +87,7 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
           </div>
 
           {app.media ? (
-            <HeroComposition desktop={app.media.hero} phone={app.media.heroPhone} label={app.name} priority className="self-center" />
+            <HeroComposition desktop={app.media.hero} phone={app.media.heroPhone} label={app.name} href={live ? `/apps/${app.slug}/demo` : undefined} priority className="self-center" />
           ) : (
             <div className="space-y-4 self-start">
               <PlaceholderPreview app={app} />

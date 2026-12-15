@@ -1,14 +1,16 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useIndicator } from "@/lib/use-indicator";
 
 export type TabItem = { id: string; label: ReactNode; content: ReactNode };
 
 export function Tabs({ items, label, defaultId }: { items: TabItem[]; label: string; defaultId?: string }) {
   const [active, setActive] = useState(defaultId ?? items[0]?.id);
   const base = useId();
-  const refs = useRef<Array<HTMLButtonElement | null>>([]);
+  const activeIndex = Math.max(0, items.findIndex((t) => t.id === active));
+  const { itemRefs: refs, indicatorRef } = useIndicator(activeIndex, "line");
 
   function onKey(e: KeyboardEvent, i: number) {
     let next = i;
@@ -24,7 +26,13 @@ export function Tabs({ items, label, defaultId }: { items: TabItem[]; label: str
 
   return (
     <div>
-      <div role="tablist" aria-label={label} className="flex gap-1 overflow-x-auto border-b border-border">
+      <div role="tablist" aria-label={label} className="relative flex gap-1 overflow-x-auto border-b border-border">
+        {/* The line under the picked tab: slides to the new tab with a light spring. */}
+        <span
+          ref={indicatorRef}
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-accent opacity-0 transition-[transform,width] duration-300 ease-spring"
+        />
         {items.map((t, i) => {
           const selected = t.id === active;
           return (
@@ -41,8 +49,8 @@ export function Tabs({ items, label, defaultId }: { items: TabItem[]; label: str
               onClick={() => setActive(t.id)}
               onKeyDown={(e) => onKey(e, i)}
               className={cn(
-                "-mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition-colors",
-                selected ? "border-accent text-fg" : "border-transparent text-fg-muted hover:text-fg",
+                "inline-flex min-h-11 shrink-0 items-center gap-2 px-4 py-2.5 text-sm font-semibold transition-colors",
+                selected ? "text-fg" : "text-fg-muted hover:text-fg",
               )}
             >
               {t.label}
@@ -58,7 +66,7 @@ export function Tabs({ items, label, defaultId }: { items: TabItem[]; label: str
           aria-labelledby={`${base}-tab-${t.id}`}
           hidden={t.id !== active}
           tabIndex={0}
-          className="pt-6 focus-visible:outline-none"
+          className="pt-6 motion-safe:animate-[k-fade-in_250ms_var(--ease-k)]"
         >
           {t.content}
         </div>

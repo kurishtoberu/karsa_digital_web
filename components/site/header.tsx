@@ -131,12 +131,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/apps/" size="sm" className="hidden sm:inline-flex">
+          <ButtonLink href="/apps/" className="hidden sm:inline-flex">
             Coba demo
           </ButtonLink>
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-md text-fg hover:bg-surface md:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-md text-fg hover:bg-surface md:hidden"
             aria-label={drawerOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={drawerOpen}
             aria-controls="drawer-menu"

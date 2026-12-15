@@ -1,13 +1,15 @@
 // Captures marketing screenshots of our own live demos into public/screens/.
 // Run against `next start -p 3123`:  node replica/capture-product-shots.js <repo>/public/screens [ringkasin|inventory|absensi]
+// BASE and CHANNEL override the server address and browser (e.g. BASE=http://localhost:3000 CHANNEL=chrome).
 const { chromium } = require("playwright-core");
 const path = require("path");
 
-const BASE = "http://localhost:3123";
+const BASE = process.env.BASE || "http://localhost:3123";
 const OUT = process.argv[2];
 const ONLY = process.argv[3];
 const want = (app) => !ONLY || ONLY === app;
-const HIDE = "[data-demo-chrome]{display:none!important}";
+// nextjs-portal: the dev-mode indicator, present only when shooting against `next dev`.
+const HIDE = "[data-demo-chrome],nextjs-portal{display:none!important}";
 
 async function cleanStart(page, url) {
   await page.goto(BASE + url, { waitUntil: "networkidle" });
@@ -29,7 +31,7 @@ async function tengNiceState(page) {
 }
 
 (async () => {
-  const browser = await chromium.launch({ channel: "msedge", headless: true });
+  const browser = await chromium.launch({ channel: process.env.CHANNEL || "msedge", headless: true });
 
   // ---- desktop shots ----
   const desk = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
@@ -71,9 +73,24 @@ async function tengNiceState(page) {
   await desk.close();
 
   // ---- phone shots ----
-  if (want("absensi")) {
   const phone = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const m = await phone.newPage();
+
+  if (want("ringkasin")) {
+    await cleanStart(m, "/apps/ringkasin/demo");
+    await m.getByText("Sisa kas").first().waitFor();
+    await m.addStyleTag({ content: HIDE });
+    await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "ringkasin-phone.jpg") });
+  }
+
+  if (want("inventory")) {
+    await cleanStart(m, "/apps/inventory/demo");
+    await m.getByText("Nilai persediaan").waitFor();
+    await m.addStyleTag({ content: HIDE });
+    await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "inventory-phone.jpg") });
+  }
+
+  if (want("absensi")) {
   await cleanStart(m, "/apps/absensi/demo");
   await tengNiceState(m);
   await m.addStyleTag({ content: HIDE });
@@ -84,8 +101,8 @@ async function tengNiceState(page) {
   await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-employee-history.jpg") });
   await m.getByRole("navigation", { name: "Navigasi karyawan" }).getByRole("button", { name: "Pengajuan" }).click();
   await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-employee-requests.jpg") });
-  await phone.close();
   }
+  await phone.close();
 
   await browser.close();
   console.log("done");

@@ -22,7 +22,7 @@ export function AppCard({ app }: { app: AppContent }) {
           <div>
             {app.brand && <p className="text-xs font-bold text-fg-muted">{app.brand}</p>}
             <h3 className="text-lg font-bold leading-tight">
-              <Link href={`/apps/${app.slug}`} className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none">
+              <Link href={`/apps/${app.slug}`} className="card-link after:absolute after:inset-0 after:rounded-lg">
                 {app.shortName}
               </Link>
             </h3>

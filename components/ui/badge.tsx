@@ -12,10 +12,11 @@ const tones: Record<Tone, string> = {
   live: "bg-highlight text-on-highlight",
 };
 
-export function Badge({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
+/** `pulse`: the live dot pulses softly three times, then rests. */
+export function Badge({ tone = "neutral", pulse, children, className }: { tone?: Tone; pulse?: boolean; children: ReactNode; className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold", tones[tone], className)}>
-      {tone === "live" && <span className="size-1.5 rounded-full bg-on-highlight" aria-hidden />}
+      {tone === "live" && <span className={cn("size-1.5 rounded-full bg-on-highlight", pulse && "motion-safe:animate-[k-pulse-dot_1.6s_ease-in-out_3]")} aria-hidden />}
       {children}
     </span>
   );

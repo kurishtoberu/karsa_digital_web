@@ -6,6 +6,7 @@ import { HeroCarousel } from "@/components/site/hero-carousel";
 import { apps, industryLabel, type Industry } from "@/content/apps";
 import { company, siteDescription, siteUrl } from "@/content/company";
 import { AppCard } from "@/components/site/app-card";
+import { StepsLine } from "@/components/site/steps-line";
 import { AppIcon } from "@/components/ui/app-icon";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
@@ -83,7 +84,7 @@ export default function HomePage() {
                 <li key={a.slug}>
                   <Link
                     href={`/apps/${a.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full border border-ink-2 bg-ink-2/60 py-1 pl-1 pr-3 text-sm font-semibold transition-colors hover:border-accent-on-ink"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink-2 bg-ink-2/60 py-1 pl-1 pr-3 sm:min-h-0 text-sm font-semibold transition-colors hover:border-accent-on-ink"
                   >
                     <span className="rounded-full bg-bg">
                       <AppIcon slug={a.slug} size="sm" className="rounded-full" />
@@ -96,7 +97,7 @@ export default function HomePage() {
           </div>
 
           <HeroCarousel
-            slides={showcase.map((a) => ({ name: a.name, desktop: a.media!.hero, phone: a.media!.heroPhone }))}
+            slides={showcase.map((a) => ({ name: a.name, desktop: a.media!.hero, phone: a.media!.heroPhone, href: `/apps/${a.slug}/demo` }))}
             className="lg:-mr-10"
           />
         </div>
@@ -152,7 +153,7 @@ export default function HomePage() {
                   </ButtonLink>
                 </div>
               </div>
-              <HeroComposition desktop={a.media!.hero} phone={a.media!.heroPhone} label={`${a.name}`} />
+              <HeroComposition desktop={a.media!.hero} phone={a.media!.heroPhone} label={a.name} href={`/apps/${a.slug}/demo`} />
             </div>
           ))}
         </div>
@@ -199,7 +200,8 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6">
         <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Cara kerja</p>
         <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Dari coba sampai jalan, tiga langkah</h2>
-        <ol className="mt-10 grid gap-6 md:grid-cols-3">
+        <StepsLine count={steps.length} />
+        <ol className="mt-10 grid gap-6 md:mt-4 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="rounded-lg border border-border p-6">
               <Image src={s.image} alt="" width={960} height={s.height} className="mb-5 aspect-[16/10] w-full rounded-md bg-accent-soft/40 object-contain p-2" />
@@ -217,8 +219,9 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 pb-20 sm:px-6">
-        <div className="mx-auto grid max-w-[1200px] overflow-hidden rounded-xl bg-ink text-on-ink lg:grid-cols-[1fr_auto]">
+      {/* Same max width and side padding as the other sections, so the box lines up with their content. */}
+      <section className="mx-auto w-full max-w-[1200px] px-4 pb-20 sm:px-6">
+        <div className="grid overflow-hidden rounded-xl bg-ink text-on-ink lg:grid-cols-[1fr_auto]">
           <div className="p-8 sm:p-12">
             <h2 className="text-xl font-bold">Penasaran rasanya? Semua demo sudah bisa dibuka sekarang.</h2>
             <p className="mt-2 text-on-ink-muted">Data contoh tersimpan di browser Anda dan bisa di-reset kapan saja.</p>
