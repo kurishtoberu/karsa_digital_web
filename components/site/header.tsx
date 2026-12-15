@@ -131,7 +131,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/apps/" className="hidden sm:inline-flex">
+          {/* Phones get "Coba demo" in the bottom bar (whatsapp-fab.tsx). max-sm: beats the button's own inline-flex. */}
+          <ButtonLink href="/apps/" className="max-sm:hidden">
             Coba demo
           </ButtonLink>
           <button
