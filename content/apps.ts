@@ -17,13 +17,22 @@ export type PricePlan = {
   featured?: boolean;
 };
 
-export type Shot = { src: string; alt: string; w: number; h: number; kind: "desktop" | "phone"; caption?: string };
+/** `mobile`: the same screen captured on a phone, shown in its place under `sm`, where a shrunk desktop shot is unreadable. */
+export type Shot = { src: string; alt: string; w: number; h: number; kind: "desktop" | "phone"; caption?: string; mobile?: Shot };
 
 /** Real screenshots of our own demos (replica/capture-product-shots.js). Apps without media get an abstract preview. */
 type Illustration = Pick<Shot, "src" | "w" | "h">;
 export type AppMedia = { hero: Shot; heroPhone?: Shot; gallery: Shot[]; illustration?: Illustration; character?: Illustration };
 
-const desk = (file: string, alt: string, caption?: string): Shot => ({ src: `/screens/${file}`, alt, w: 1600, h: 1000, kind: "desktop", caption });
+const desk = (file: string, alt: string, caption?: string, mobileFile?: string): Shot => ({
+  src: `/screens/${file}`,
+  alt,
+  w: 1600,
+  h: 1000,
+  kind: "desktop",
+  caption,
+  mobile: mobileFile ? phone(mobileFile, alt) : undefined,
+});
 const phone = (file: string, alt: string, caption?: string): Shot => ({ src: `/screens/${file}`, alt, w: 488, h: 1001, kind: "phone", caption });
 
 export type AppContent = {
@@ -91,8 +100,8 @@ const catalog: AppContent[] = [
       hero: desk("ringkasin-summary.jpg", "Ringkasan Ringkasin!: sisa kas, uang masuk, uang keluar, pesanan selesai, serta anggaran dan capaian"),
       heroPhone: phone("ringkasin-phone.jpg", "Ringkasan Ringkasin! di ponsel: sisa kas, uang masuk, uang keluar, dan pesanan selesai"),
       gallery: [
-        desk("ringkasin-summary.jpg", "Ringkasan Ringkasin!", "Ringkasan: sisa kas, arus uang, dan anggaran yang perlu dicek"),
-        desk("ringkasin-data.jpg", "Form catat laporan dan riwayat laporan", "Data: staf mencatat uang masuk, uang keluar, dan hasil kerja"),
+        desk("ringkasin-summary.jpg", "Ringkasan Ringkasin!", "Ringkasan: sisa kas, arus uang, dan anggaran yang perlu dicek", "ringkasin-phone.jpg"),
+        desk("ringkasin-data.jpg", "Form catat laporan dan riwayat laporan", "Data: staf mencatat uang masuk, uang keluar, dan hasil kerja", "ringkasin-data-phone.jpg"),
       ],
       illustration: { src: "/illustrations/finance-analysis.webp", w: 960, h: 596 },
       character: { src: "/illustrations/analytics-team.webp", w: 960, h: 523 },
@@ -139,9 +148,9 @@ const catalog: AppContent[] = [
       hero: desk("inventory-dashboard.jpg", "Dashboard Karsa Inventory: nilai persediaan, grafik pergerakan 7 hari, dan stok yang perlu dibeli ulang"),
       heroPhone: phone("inventory-phone.jpg", "Dashboard Karsa Inventory di ponsel: jumlah produk, nilai persediaan, dan produk yang perlu dibeli ulang"),
       gallery: [
-        desk("inventory-dashboard.jpg", "Dashboard Karsa Inventory", "Dashboard: nilai persediaan dan stok yang perlu dibeli ulang"),
-        desk("inventory-products.jpg", "Daftar produk dengan stok, batas minimum, dan status", "Produk: stok, minimum, dan aksi masuk/keluar per baris"),
-        desk("inventory-movements.jpg", "Riwayat pergerakan stok masuk, keluar, dan penyesuaian", "Pergerakan stok: setiap perubahan tercatat"),
+        desk("inventory-dashboard.jpg", "Dashboard Karsa Inventory", "Dashboard: nilai persediaan dan stok yang perlu dibeli ulang", "inventory-phone.jpg"),
+        desk("inventory-products.jpg", "Daftar produk dengan stok, batas minimum, dan status", "Produk: stok, minimum, dan aksi masuk/keluar per baris", "inventory-products-phone.jpg"),
+        desk("inventory-movements.jpg", "Riwayat pergerakan stok masuk, keluar, dan penyesuaian", "Pergerakan stok: setiap perubahan tercatat", "inventory-movements-phone.jpg"),
       ],
       illustration: { src: "/illustrations/inventory-warehouse.webp", w: 960, h: 548 },
     },
@@ -289,8 +298,8 @@ const catalog: AppContent[] = [
         phone("teng-employee-home.jpg", "Beranda karyawan Teng!", "Karyawan: absen selfie atau QR dari ponsel"),
         phone("teng-employee-history.jpg", "Kalender riwayat kehadiran karyawan", "Riwayat kalender & koreksi absen"),
         phone("teng-employee-requests.jpg", "Daftar pengajuan izin, sakit, dan koreksi", "Pengajuan izin, sakit, cuti"),
-        desk("teng-admin-today.jpg", "Dashboard Admin: kehadiran hari ini", "Admin: kehadiran hari ini, real time"),
-        desk("teng-admin-approvals.jpg", "Inbox persetujuan Admin", "Admin: setujui atau tolak pengajuan"),
+        desk("teng-admin-today.jpg", "Dashboard Admin: kehadiran hari ini", "Admin: kehadiran hari ini, real time", "teng-admin-today-phone.jpg"),
+        desk("teng-admin-approvals.jpg", "Inbox persetujuan Admin", "Admin: setujui atau tolak pengajuan", "teng-admin-approvals-phone.jpg"),
       ],
     },
     related: ["crm", "pos"],

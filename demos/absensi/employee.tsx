@@ -183,12 +183,12 @@ function Beranda({
   return (
     <div className="space-y-4">
       <section className="rounded-teng bg-teng-navy p-5 text-white">
-        <p className="text-sm text-teng-line">{greeting(now)},</p>
+        <p className="text-sm text-white">{greeting(now)},</p>
         <p className="text-lg font-semibold">{me.name.split(" ")[0]}</p>
         <p className="mt-4 font-mono text-3xl font-bold tabular-nums" aria-live="off">
-          {clockFmt.format(now).replace(/\./g, ":")} <span className="text-base font-semibold text-teng-line">WIB</span>
+          {clockFmt.format(now).replace(/\./g, ":")} <span className="text-base font-semibold text-white">WIB</span>
         </p>
-        <p className="mt-1 text-sm text-teng-line">{longDate.format(now)}</p>
+        <p className="mt-1 text-sm text-white">{longDate.format(now)}</p>
         <div className="mt-4 flex flex-col gap-1.5 text-sm">
           <span className="inline-flex items-center gap-2">
             <Clock className="size-4" aria-hidden /> Shift {SHIFT.name} · {next === "out" ? `selesai ${SHIFT.end.replace(":", ".")}` : `mulai ${SHIFT.start.replace(":", ".")}`}
@@ -275,7 +275,7 @@ function Beranda({
       <TCard className="p-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold">Pengajuan terakhir</h2>
-          <button type="button" onClick={onAllRequests} className="text-sm font-semibold text-teng-navy hover:underline">
+          <button type="button" onClick={onAllRequests} className="text-sm font-semibold text-teng-navy hover:underline max-sm:min-h-11">
             Lihat semua
           </button>
         </div>
