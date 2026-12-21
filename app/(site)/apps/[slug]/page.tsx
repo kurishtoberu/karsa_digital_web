@@ -259,9 +259,15 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                       </ul>
 
                       <div className="mt-auto pt-7">
-                        <a href="#form-penawaran" className={buttonClasses(plan.featured ? "primary" : "secondary", "md", "w-full")}>
-                          {plan.priceIdr === null || plan.priceFrom ? "Minta penawaran harga" : `Pilih ${plan.plan}`}
-                        </a>
+                        {app.signupUrl ? (
+                          <a href={`${app.signupUrl}?paket=${plan.plan.toLowerCase()}`} className={buttonClasses(plan.featured ? "primary" : "secondary", "md", "w-full")}>
+                            Daftar &amp; bayar {plan.plan}
+                          </a>
+                        ) : (
+                          <a href="#form-penawaran" className={buttonClasses(plan.featured ? "primary" : "secondary", "md", "w-full")}>
+                            {plan.priceIdr === null || plan.priceFrom ? "Minta penawaran harga" : `Pilih ${plan.plan}`}
+                          </a>
+                        )}
                       </div>
                     </Card>
                   );

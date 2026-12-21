@@ -43,6 +43,8 @@ export type AppContent = {
   pricingNote?: string;
   demo: { status: "live" | "soon"; highlights: string[] };
   productUrl?: string;
+  /** Self-serve signup and payment page; plan buttons link here with ?paket=<plan> instead of the WhatsApp quote form. */
+  signupUrl?: string;
   related: AppSlug[];
 };
 
@@ -245,12 +247,11 @@ const catalog: AppContent[] = [
       {
         plan: "Basic",
         priceIdr: 5000,
-        compareAtIdr: 10000,
         unit: "karyawan / bulan",
-        summary: "Untuk tim kecil hingga 10 karyawan. Harga spesial dengan kontrak 6 bulan.",
+        summary: "Untuk tim kecil hingga 10 karyawan. Bayar online untuk 1, 3, 6, atau 12 bulan.",
         items: [
           "Hingga 10 karyawan",
-          "Minimal sewa 6 bulan, dibayar di muka",
+          "Dibayar di muka lewat Midtrans",
           "Selfie + GPS dan QR kantor",
           "Izin, sakit & cuti",
           "Koreksi absensi & lembur",
@@ -260,9 +261,8 @@ const catalog: AppContent[] = [
       {
         plan: "Pro",
         priceIdr: 10000,
-        priceFrom: true,
         unit: "karyawan / bulan",
-        summary: "Untuk perusahaan besar, tanpa batas karyawan. Harga akhir disesuaikan jumlah karyawan dan kebutuhan Anda.",
+        summary: "Untuk perusahaan besar, tanpa batas karyawan. Bayar online untuk 1, 3, 6, atau 12 bulan.",
         items: [
           "Tanpa batas karyawan",
           "Semua fitur Basic",
@@ -293,6 +293,8 @@ const catalog: AppContent[] = [
         desk("teng-admin-approvals.jpg", "Inbox persetujuan Admin", "Admin: setujui atau tolak pengajuan"),
       ],
     },
+    productUrl: "https://tengabsen.com",
+    signupUrl: "https://tengabsen.com/daftar",
     related: ["crm", "pos"],
   },
 ];
