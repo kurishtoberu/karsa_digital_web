@@ -36,14 +36,14 @@ function AbsensiDemo() {
     <div className="flex h-dvh flex-col overflow-hidden bg-surface text-fg [font-family:var(--font-poppins),var(--font-sans)]">
       {/* Demo bar */}
       <div data-demo-chrome className="z-30 flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 bg-highlight px-3 py-2 text-on-highlight sm:px-5">
-        <Link href="/apps/absensi" className="inline-flex items-center gap-1 text-xs font-semibold hover:underline" aria-label="Keluar dari demo">
+        <Link href="/apps/absensi" className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 text-xs font-semibold hover:underline sm:min-h-0 sm:min-w-0" aria-label="Keluar dari demo">
           <ArrowLeft className="size-4" aria-hidden />
           <span className="hidden sm:inline">Keluar</span>
         </Link>
         <span className="hidden items-center gap-1.5 text-xs font-semibold md:inline-flex">
           <FlaskConical className="size-4" aria-hidden /> Demo Teng!: data fiktif, tersimpan hanya di browser Anda
         </span>
-        <div role="radiogroup" aria-label="Lihat sebagai" className="flex rounded-teng bg-on-highlight/10 p-0.5 text-xs font-semibold">
+        <div role="radiogroup" aria-label="Lihat sebagai" className="flex rounded-teng bg-on-highlight/10 p-0.5 text-xs font-semibold [--k-focus:var(--k-ink)]">
           {(
             [
               ["employee", `Karyawan · ${me.name.split(" ")[0]}`],
@@ -56,7 +56,7 @@ function AbsensiDemo() {
               role="radio"
               aria-checked={role === id}
               onClick={() => setRole(id)}
-              className={cn("relative rounded-teng px-3 py-1.5", role === id ? "bg-teng-navy text-white" : "hover:bg-on-highlight/10")}
+              className={cn("relative rounded-teng px-3 py-1.5 max-sm:min-h-11", role === id ? "bg-teng-navy text-white" : "hover:bg-on-highlight/10")}
             >
               {label}
               {id === "admin" && pending > 0 && (
@@ -69,10 +69,10 @@ function AbsensiDemo() {
           ))}
         </div>
         <span className="ml-auto flex items-center gap-3 text-xs font-semibold">
-          <button type="button" onClick={() => setConfirmReset(true)} className="inline-flex items-center gap-1 hover:underline">
+          <button type="button" onClick={() => setConfirmReset(true)} className="inline-flex min-h-11 items-center gap-1 hover:underline sm:min-h-0">
             <RotateCcw className="size-3.5" aria-hidden /> Reset
           </button>
-          <Link href="/contact?app=absensi" className="inline-flex items-center gap-1 hover:underline">
+          <Link href="/contact?app=absensi" className="inline-flex min-h-11 items-center gap-1 hover:underline sm:min-h-0">
             <Send className="size-3.5" aria-hidden /> <span className="hidden sm:inline">Pakai Teng! di perusahaan saya</span>
             <span className="sm:hidden">Minta penawaran</span>
           </Link>

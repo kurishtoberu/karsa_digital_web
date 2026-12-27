@@ -164,8 +164,9 @@ export default async function AppDetailPage({ params }: { params: Promise<{ slug
                 .filter((g) => g.kind === "desktop")
                 .map((g) => (
                   <li key={g.src}>
-                    <BrowserFrame shot={g} sizes="(min-width: 768px) 580px, 100vw" />
-                    {g.caption && <p className="mt-3 text-sm text-fg-muted">{g.caption}</p>}
+                    {g.mobile && <PhoneFrame shot={g.mobile} sizes="60vw" className="mx-auto w-[62%] max-w-60 sm:hidden" />}
+                    <BrowserFrame shot={g} sizes="(min-width: 768px) 580px, 100vw" className={g.mobile ? "hidden sm:block" : undefined} />
+                    {g.caption && <p className="mt-3 text-center text-sm text-fg-muted sm:text-left">{g.caption}</p>}
                   </li>
                 ))}
             </ul>

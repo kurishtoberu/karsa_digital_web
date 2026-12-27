@@ -122,8 +122,8 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-4 py-20 sm:px-6">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 rounded-xl bg-ink p-8 text-on-ink sm:p-12 lg:flex-row lg:items-center">
+      <section className="mx-auto w-full max-w-[1200px] px-4 py-20 sm:px-6">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-xl bg-ink p-8 text-on-ink sm:p-12 lg:flex-row lg:items-center">
           <div>
             <h2 className="text-xl font-bold">Mari diskusikan kebutuhan bisnis Anda.</h2>
             <p className="mt-2 text-on-ink-muted">Ceritakan proses Anda, kami bantu pilih aplikasi dan alur yang paling pas.</p>

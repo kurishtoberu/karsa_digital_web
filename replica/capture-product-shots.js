@@ -81,6 +81,9 @@ async function tengNiceState(page) {
     await m.getByText("Sisa kas").first().waitFor();
     await m.addStyleTag({ content: HIDE });
     await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "ringkasin-phone.jpg") });
+    await m.getByRole("button", { name: "Data", exact: true }).click();
+    await m.getByRole("heading", { name: "Catat laporan" }).waitFor();
+    await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "ringkasin-data-phone.jpg") });
   }
 
   if (want("inventory")) {
@@ -88,6 +91,12 @@ async function tengNiceState(page) {
     await m.getByText("Nilai persediaan").waitFor();
     await m.addStyleTag({ content: HIDE });
     await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "inventory-phone.jpg") });
+    await m.getByRole("button", { name: "Produk", exact: true }).click();
+    await m.locator("main").getByText("Kopi Susu Botol").first().waitFor();
+    await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "inventory-products-phone.jpg") });
+    await m.getByRole("button", { name: "Pergerakan stok" }).click();
+    await m.waitForTimeout(300);
+    await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "inventory-movements-phone.jpg") });
   }
 
   if (want("absensi")) {
@@ -101,6 +110,16 @@ async function tengNiceState(page) {
   await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-employee-history.jpg") });
   await m.getByRole("navigation", { name: "Navigasi karyawan" }).getByRole("button", { name: "Pengajuan" }).click();
   await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-employee-requests.jpg") });
+  // The role switch lives in the demo chrome, which HIDE removed: reload, switch, then hide again.
+  await cleanStart(m, "/apps/absensi/demo");
+  await tengNiceState(m);
+  await m.getByRole("radio", { name: /Admin/ }).click();
+  await m.getByRole("heading", { name: "Hari ini", exact: true }).waitFor();
+  await m.addStyleTag({ content: HIDE });
+  await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-admin-today-phone.jpg") });
+  await m.getByRole("navigation", { name: "Menu Admin" }).getByRole("button", { name: /Persetujuan/ }).click();
+  await m.waitForTimeout(300);
+  await m.screenshot({ type: "jpeg", quality: 85, path: path.join(OUT, "teng-admin-approvals-phone.jpg") });
   }
   await phone.close();
 

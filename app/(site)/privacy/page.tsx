@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProsePage } from "@/components/site/prose-page";
 import { company } from "@/content/company";
 
@@ -25,7 +26,7 @@ export default function PrivacyPage() {
       <p>Data tersebut hanya dipakai untuk menghubungi Anda terkait permintaan yang Anda kirim. Kami tidak menjual data Anda.</p>
       <h2>Hak Anda</h2>
       <p>
-        Anda dapat meminta salinan, perbaikan, atau penghapusan data melalui {company.email || "halaman Kontak"}.
+        Anda dapat meminta salinan, perbaikan, atau penghapusan data melalui {company.email || <Link href="/contact" className="font-semibold text-accent underline">halaman Kontak</Link>}.
       </p>
     </ProsePage>
   );
