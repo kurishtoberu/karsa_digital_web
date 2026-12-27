@@ -17,6 +17,8 @@ export function useToast() {
 const icons = { success: CheckCircle2, danger: XCircle, info: Info };
 const tones = { success: "text-success", danger: "text-danger", info: "text-accent" };
 
+const UNDO_MS = 8000;
+
 function Toast({ item, onClose }: { item: ToastItem; onClose: (id: number) => void }) {
   const { id, tone, message, action } = item;
   const [held, setHeld] = useState(false);
@@ -31,7 +33,7 @@ function Toast({ item, onClose }: { item: ToastItem; onClose: (id: number) => vo
   // Waits while the pointer or keyboard focus is on it, and longer when there is something to undo.
   useEffect(() => {
     if (held) return;
-    const timer = setTimeout(() => onClose(id), action ? 8000 : 4000);
+    const timer = setTimeout(() => onClose(id), action ? UNDO_MS : 4000);
     return () => clearTimeout(timer);
   }, [held, id, action, onClose]);
 
@@ -54,8 +56,21 @@ function Toast({ item, onClose }: { item: ToastItem; onClose: (id: number) => vo
             action.onClick();
             onClose(id);
           }}
-          className="min-h-11 shrink-0 rounded-sm px-2 font-semibold text-accent hover:bg-accent-soft"
+          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm px-2 font-semibold text-accent hover:bg-accent-soft"
         >
+          {/* Full while held, then starts over, just like the timer. */}
+          <svg viewBox="0 0 16 16" className="size-4 -rotate-90 motion-reduce:hidden" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+            <circle cx="8" cy="8" r="6" className="opacity-20" />
+            <circle
+              cx="8"
+              cy="8"
+              r="6"
+              pathLength={1}
+              strokeDasharray={1}
+              className={held ? undefined : "animate-[k-countdown_linear_forwards]"}
+              style={{ animationDuration: `${UNDO_MS}ms` }}
+            />
+          </svg>
           {action.label}
         </button>
       )}

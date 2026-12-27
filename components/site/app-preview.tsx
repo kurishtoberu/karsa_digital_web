@@ -136,7 +136,7 @@ export function HeroComposition({
 /** Tells the visitor the screen is a live demo they can open, not a picture. */
 function DemoBadge({ className }: { className?: string }) {
   return (
-    <span className={cn("pointer-events-none absolute z-10", className)}>
+    <span className={cn("pointer-events-none absolute z-10 in-[[inert]]:hidden", className)}>
       <Badge tone="live" pulse>
         Demo interaktif
       </Badge>

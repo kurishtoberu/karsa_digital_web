@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type TouchEvent } from "react";
 import { Pause, Play } from "lucide-react";
 import { HeroComposition } from "@/components/site/app-preview";
 import type { Shot } from "@/content/apps";
@@ -18,7 +18,7 @@ function subscribeReducedMotion(onChange: () => void) {
 }
 
 /**
- * Cross-fades between app screenshots. Stops while the pointer or keyboard focus is inside it, stays stopped
+ * Cross-fades between app screenshots; on phones they sit in a row, with the edge of the next one in view. Stops while the pointer or keyboard focus is inside it, stays stopped
  * after the pause button, and never moves for reduced-motion users. A sideways swipe picks the next or previous app.
  */
 export function HeroCarousel({ slides, className }: { slides: Slide[]; className?: string }) {
@@ -72,7 +72,12 @@ export function HeroCarousel({ slides, className }: { slides: Slide[]; className
         {slides.map((s, i) => (
           <div
             key={s.name}
-            className={cn("col-start-1 row-start-1 self-center transition-opacity duration-700", i === active ? "opacity-100" : "pointer-events-none opacity-0")}
+            // One step in the row is the phone's own width (min(62%, 15rem) in HeroComposition) plus a gap.
+            className={cn(
+              "col-start-1 row-start-1 self-center transition-[opacity,translate] duration-700 ease-k max-sm:translate-x-[calc(var(--slide)*(min(62%,15rem)+1.25rem))]",
+              i === active ? "opacity-100" : "pointer-events-none opacity-0 max-sm:opacity-40",
+            )}
+            style={{ "--slide": i - active } as CSSProperties}
             aria-hidden={i !== active}
             inert={i !== active}
           >
