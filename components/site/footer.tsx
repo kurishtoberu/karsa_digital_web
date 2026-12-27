@@ -28,6 +28,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li><Link href="/custom" className={footerLink}>Custom Apps</Link></li>
           </ul>
         </div>
         <div>

@@ -17,7 +17,9 @@ export function WhatsAppFab() {
   const app = slug ? getApp(slug) : undefined;
   const text = app
     ? `Halo Karsa, saya tertarik dengan ${app.name}. Boleh minta info lebih lanjut?`
-    : "Halo Karsa, saya ingin bertanya tentang aplikasi Anda.";
+    : pathname.startsWith("/custom")
+      ? "Halo Karsa, saya ingin membuat aplikasi custom."
+      : "Halo Karsa, saya ingin bertanya tentang aplikasi Anda.";
   const demoHref = app?.demo.status === "live" ? `/apps/${app.slug}/demo` : "/apps/";
 
   return (

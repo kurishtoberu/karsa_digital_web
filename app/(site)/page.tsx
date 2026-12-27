@@ -59,41 +59,20 @@ export default function HomePage() {
             </h1>
             <p className="mt-5 max-w-xl text-base text-on-ink-muted sm:text-lg sm:font-normal">
               Pantau usaha dengan Ringkasin!, kelola stok dengan Karsa Inventory, dan catat kehadiran dengan Teng! Absen.
+              Butuh yang lain? Kami buatkan dari nol.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/apps/ringkasin/demo" variant="highlight" size="lg">
-                Coba demo Ringkasin!
+              <ButtonLink href="#aplikasi" variant="highlight" size="lg">
+                Pilih aplikasi siap pakai
               </ButtonLink>
               <ButtonLink
-                href="/apps/inventory/demo"
+                href="/custom"
                 size="lg"
                 className="border border-on-ink-muted/40 bg-transparent text-on-ink hover:bg-ink-2"
               >
-                Coba demo Inventory
-              </ButtonLink>
-              <ButtonLink
-                href="/apps/absensi/demo"
-                size="lg"
-                className="border border-on-ink-muted/40 bg-transparent text-on-ink hover:bg-ink-2"
-              >
-                Coba demo Absensi
+                Buat aplikasi custom
               </ButtonLink>
             </div>
-            <ul className="mt-8 flex flex-wrap gap-2" aria-label="Daftar aplikasi">
-              {apps.map((a) => (
-                <li key={a.slug}>
-                  <Link
-                    href={`/apps/${a.slug}`}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink-2 bg-ink-2/60 py-1 pl-1 pr-3 sm:min-h-0 text-sm font-semibold transition-colors hover:border-accent-on-ink"
-                  >
-                    <span className="rounded-full bg-bg">
-                      <AppIcon slug={a.slug} size="sm" className="rounded-full" />
-                    </span>
-                    {a.shortName}
-                  </Link>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <HeroCarousel
@@ -104,7 +83,7 @@ export default function HomePage() {
       </section>
 
       {/* Apps */}
-      <section className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6">
+      <section id="aplikasi" className="mx-auto max-w-[1200px] scroll-mt-16 px-4 py-20 sm:px-6">
         <div className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Aplikasi</p>
           <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Tiga aplikasi, mulai dari yang paling Anda butuhkan</h2>
@@ -114,6 +93,15 @@ export default function HomePage() {
           {apps.map((a) => (
             <AppCard key={a.slug} app={a} />
           ))}
+        </div>
+        <div className="mt-5 flex flex-col items-start justify-between gap-5 rounded-lg bg-surface p-6 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="text-lg font-bold">Tidak ada yang pas?</h3>
+            <p className="mt-1 text-sm text-fg-muted">Kami buatkan web app dari nol sesuai cara kerja Anda.</p>
+          </div>
+          <ButtonLink href="/custom" variant="secondary">
+            Buat aplikasi custom <ArrowRight className="size-4" aria-hidden />
+          </ButtonLink>
         </div>
       </section>
 

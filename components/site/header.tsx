@@ -12,6 +12,7 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/cn";
 
 const links = [
+  { href: "/custom", label: "Custom Apps" },
   { href: "/about", label: "Tentang" },
   { href: "/contact", label: "Kontak" },
 ];
