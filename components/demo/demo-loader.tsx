@@ -50,7 +50,6 @@ function TengSkeleton() {
 
 // Client-only: demo state is read from localStorage on first render.
 const demos: Partial<Record<AppSlug, React.ComponentType>> = {
-  inventory: dynamic(() => import("@/demos/inventory/app"), { ssr: false, loading: DemoSkeleton }),
   absensi: dynamic(() => import("@/demos/absensi/app"), { ssr: false, loading: TengSkeleton }),
   ringkasin: dynamic(() => import("@/demos/ringkasin/app"), { ssr: false, loading: DemoSkeleton }),
 };
