@@ -18,6 +18,7 @@ const links = [
 ];
 
 function AppMenuList({ onNavigate }: { onNavigate?: () => void }) {
+  // 12px corners: the menu panel's 24px minus its 12px padding.
   return (
     <ul className="grid gap-1 sm:grid-cols-2">
       {apps.map((a) => (
@@ -25,7 +26,7 @@ function AppMenuList({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             href={`/apps/${a.slug}`}
             onClick={onNavigate}
-            className="flex items-start gap-3 rounded-md p-3 transition-colors hover:bg-surface"
+            className="flex items-start gap-3 rounded-[12px] p-3 transition-colors hover:bg-surface"
           >
             <AppIcon slug={a.slug} />
             <span className="min-w-0">
@@ -42,7 +43,7 @@ function AppMenuList({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/apps"
           onClick={onNavigate}
-          className="flex h-full items-center gap-2 rounded-md p-3 text-sm font-semibold text-accent hover:bg-accent-soft"
+          className="flex h-full items-center gap-2 rounded-[12px] p-3 text-sm font-semibold text-accent hover:bg-accent-soft"
         >
           Lihat semua aplikasi <ArrowRight className="size-4" aria-hidden />
         </Link>
@@ -111,7 +112,7 @@ export function Header() {
               Aplikasi <ChevronDown className={cn("size-4 transition-transform", menuOpen && "rotate-180")} aria-hidden />
             </button>
             {menuOpen && (
-              <div id="menu-aplikasi" className="absolute left-1/2 top-full mt-2 w-[min(40rem,90vw)] -translate-x-1/2 rounded-xl border border-border bg-bg p-3 shadow-pop">
+              <div id="menu-aplikasi" className="absolute left-1/2 top-full mt-2 w-[min(40rem,90vw)] origin-top -translate-x-1/2 motion-safe:animate-[k-menu-in_180ms_var(--ease-k)] rounded-xl border border-border bg-bg p-3 shadow-pop">
                 <AppMenuList onNavigate={() => setMenuOpen(false)} />
               </div>
             )}
@@ -150,7 +151,10 @@ export function Header() {
       </div>
 
       {drawerOpen && (
-        <div id="drawer-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg px-4 pb-6 pt-3 md:hidden">
+        <>
+        {/* Escape and the menu button close it too, so this is for pointers only. */}
+        <div className="absolute inset-x-0 top-full h-dvh bg-ink/50 md:hidden" onClick={() => setDrawerOpen(false)} aria-hidden />
+        <div id="drawer-menu" className="absolute inset-x-0 top-full origin-top-right motion-safe:animate-[k-menu-in_180ms_var(--ease-k)] max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg px-4 pb-6 pt-3 md:hidden">
           <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">Aplikasi</p>
           <AppMenuList onNavigate={() => setDrawerOpen(false)} />
           <nav aria-label="Menu seluler" className="mt-3 flex flex-col border-t border-border pt-3">
@@ -164,6 +168,7 @@ export function Header() {
             Coba demo
           </ButtonLink>
         </div>
+        </>
       )}
     </header>
   );

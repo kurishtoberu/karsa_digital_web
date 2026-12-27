@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type TouchEvent } from "react";
 import { Pause, Play } from "lucide-react";
 import { HeroComposition } from "@/components/site/app-preview";
 import type { Shot } from "@/content/apps";
@@ -19,7 +19,7 @@ function subscribeReducedMotion(onChange: () => void) {
 
 /**
  * Cross-fades between app screenshots. Stops while the pointer or keyboard focus is inside it, stays stopped
- * after the pause button, and never moves for reduced-motion users.
+ * after the pause button, and never moves for reduced-motion users. A sideways swipe picks the next or previous app.
  */
 export function HeroCarousel({ slides, className }: { slides: Slide[]; className?: string }) {
   const [active, setActive] = useState(0);
@@ -38,6 +38,18 @@ export function HeroCarousel({ slides, className }: { slides: Slide[]; className
     return () => clearTimeout(id);
   }, [active, running, hovered, focused, slides.length]);
 
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  function onTouchEnd(e: TouchEvent) {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    setActive((i) => (i + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+  }
+
   const pill = "inline-flex h-11 items-center rounded-full px-4 text-sm font-semibold transition-[color,background-color] sm:h-8 sm:px-3 sm:text-xs";
 
   return (
@@ -50,7 +62,13 @@ export function HeroCarousel({ slides, className }: { slides: Slide[]; className
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
     >
-      <div className="grid">
+      <div
+        className="grid touch-pan-y"
+        onTouchStart={(e) => {
+          touchStart.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+        }}
+        onTouchEnd={onTouchEnd}
+      >
         {slides.map((s, i) => (
           <div
             key={s.name}

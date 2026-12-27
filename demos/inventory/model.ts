@@ -33,6 +33,7 @@ export type InventoryState = { products: Product[]; movements: Movement[]; suppl
 export type InventoryAction =
   | { type: "product/save"; product: Product }
   | { type: "product/delete"; id: string }
+  | { type: "product/restore"; product: Product; index: number }
   | { type: "stock/move"; id: string; productId: string; kind: MovementType; qty: number; note: string; at: string }
   | { type: "supplier/save"; supplier: Supplier };
 
@@ -60,6 +61,9 @@ export function inventoryReducer(s: InventoryState, a: InventoryAction): Invento
     }
     case "product/delete":
       return { ...s, products: s.products.filter((p) => p.id !== a.id) };
+    case "product/restore":
+      if (s.products.some((p) => p.id === a.product.id)) return s; // the demo was reset meanwhile
+      return { ...s, products: [...s.products.slice(0, a.index), a.product, ...s.products.slice(a.index)] };
     case "stock/move": {
       const p = s.products.find((x) => x.id === a.productId);
       if (!p || a.qty === 0) return s;

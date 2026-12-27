@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ArrowLeftRight, Download, LayoutDashboard, Package, Plus, Truck } from "lucide-react";
 import { DemoShell, type DemoView } from "@/components/demo/demo-shell";
 import { Button } from "@/components/ui/button";
-import { Modal } from "@/components/ui/modal";
 import { ToastProvider, useToast } from "@/components/ui/toast";
 import { newId, useDemoStore } from "@/demos/store";
 import { ProductModal, StockModal, SupplierModal } from "./forms";
@@ -30,11 +29,16 @@ function InventoryDemo() {
 
   const [editing, setEditing] = useState<{ open: boolean; product: Product | null }>({ open: false, product: null });
   const [moving, setMoving] = useState<{ product: Product; kind: MovementType } | null>(null);
-  const [deleting, setDeleting] = useState<Product | null>(null);
   const [addingSupplier, setAddingSupplier] = useState(false);
 
   // Always show the latest version of the product in the stock modal.
   const movingProduct = moving ? state.products.find((p) => p.id === moving.product.id) ?? null : null;
+
+  function deleteProduct(product: Product) {
+    const index = state.products.findIndex((p) => p.id === product.id);
+    dispatch({ type: "product/delete", id: product.id });
+    toast(`${product.name} dihapus`, "success", { label: "Urungkan", onClick: () => dispatch({ type: "product/restore", product, index }) });
+  }
 
   function exportCsv() {
     const header = ["SKU", "Nama", "Kategori", "Satuan", "Stok", "Minimum", "Harga beli", "Harga jual"];
@@ -77,7 +81,7 @@ function InventoryDemo() {
           state={state}
           onAdd={() => setEditing({ open: true, product: null })}
           onEdit={(p) => setEditing({ open: true, product: p })}
-          onDelete={setDeleting}
+          onDelete={deleteProduct}
           onMove={(p, kind) => setMoving({ product: p, kind })}
         />
       )}
@@ -119,35 +123,6 @@ function InventoryDemo() {
           setAddingSupplier(false);
         }}
       />
-
-      <Modal
-        open={Boolean(deleting)}
-        onClose={() => setDeleting(null)}
-        title="Hapus produk?"
-        footer={
-          <>
-            <Button variant="ghost" onClick={() => setDeleting(null)}>
-              Batal
-            </Button>
-            <Button
-              variant="danger"
-              onClick={() => {
-                if (deleting) {
-                  dispatch({ type: "product/delete", id: deleting.id });
-                  toast(`${deleting.name} dihapus`);
-                }
-                setDeleting(null);
-              }}
-            >
-              Hapus
-            </Button>
-          </>
-        }
-      >
-        <p className="text-sm text-fg-muted">
-          <span className="font-semibold text-fg">{deleting?.name}</span> akan dihapus dari daftar produk. Riwayat pergerakannya tetap tersimpan.
-        </p>
-      </Modal>
     </DemoShell>
   );
 }

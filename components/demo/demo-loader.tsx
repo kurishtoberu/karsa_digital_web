@@ -27,10 +27,31 @@ function DemoSkeleton() {
   );
 }
 
+/** Same outline as the Teng! demo: yellow bar, phone screen, and the steps beside it on wide screens. */
+function TengSkeleton() {
+  return (
+    <div className="flex h-dvh flex-col overflow-hidden bg-surface" aria-busy="true" aria-label="Memuat demo">
+      <div className="h-15 shrink-0 bg-highlight sm:h-11" />
+      <div className="flex min-h-0 flex-1 justify-center gap-10 sm:px-6 sm:py-8">
+        <div className="h-full w-full space-y-4 bg-bg p-4 sm:h-[780px] sm:max-h-full sm:w-[390px] sm:shrink-0 sm:rounded-[2rem] sm:border-[10px] sm:border-teng-dark">
+          <div className="h-8 w-32 animate-pulse rounded-teng bg-surface-2" />
+          <div className="h-64 animate-pulse rounded-teng bg-surface-2" />
+          <div className="h-24 animate-pulse rounded-teng bg-surface-2" />
+        </div>
+        <div className="hidden w-80 shrink-0 space-y-3 self-center lg:block">
+          {Array.from({ length: 5 }, (_, i) => (
+            <div key={i} className="h-10 animate-pulse rounded-teng bg-surface-2" />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Client-only: demo state is read from localStorage on first render.
 const demos: Partial<Record<AppSlug, React.ComponentType>> = {
   inventory: dynamic(() => import("@/demos/inventory/app"), { ssr: false, loading: DemoSkeleton }),
-  absensi: dynamic(() => import("@/demos/absensi/app"), { ssr: false, loading: DemoSkeleton }),
+  absensi: dynamic(() => import("@/demos/absensi/app"), { ssr: false, loading: TengSkeleton }),
   ringkasin: dynamic(() => import("@/demos/ringkasin/app"), { ssr: false, loading: DemoSkeleton }),
 };
 

@@ -421,6 +421,7 @@ function Riwayat({ state, dispatch }: { state: AbsensiState; dispatch: (a: Absen
   const [month, setMonth] = useState(t.slice(0, 7)); // YYYY-MM
   const [selected, setSelected] = useState<string>(t);
   const [correcting, setCorrecting] = useState<"in" | "out" | null>(null);
+  const [errors, setErrors] = useState<{ time?: string; reason?: string }>({});
   const toast = useToast();
   const me = state.meId;
 
@@ -447,10 +448,12 @@ function Riwayat({ state, dispatch }: { state: AbsensiState; dispatch: (a: Absen
     const fd = new FormData(e.currentTarget);
     const time = String(fd.get("time") ?? "");
     const reason = String(fd.get("reason") ?? "").trim();
-    if (!/^\d{2}:\d{2}$/.test(time) || reason.length < 5) {
-      toast("Isi jam sebenarnya dan alasan (min. 5 karakter)", "danger");
-      return;
-    }
+    const err = {
+      time: /^\d{2}:\d{2}$/.test(time) ? undefined : "Isi jam sebenarnya.",
+      reason: reason.length < 5 ? "Tulis alasan minimal 5 karakter." : undefined,
+    };
+    setErrors(err);
+    if (err.time || err.reason) return;
     dispatch({
       type: "request/create",
       request: {
@@ -496,6 +499,7 @@ function Riwayat({ state, dispatch }: { state: AbsensiState; dispatch: (a: Absen
                 onClick={() => {
                   setSelected(dt);
                   setCorrecting(null);
+                  setErrors({});
                 }}
                 aria-pressed={selected === dt}
                 aria-label={`${longDate.format(d(dt))}${findDay(state.days, me, dt) ? ", ada catatan" : ""}`}
@@ -559,16 +563,23 @@ function Riwayat({ state, dispatch }: { state: AbsensiState; dispatch: (a: Absen
                 Koreksi {pendingCorrection.correction?.field === "in" ? "masuk" : "pulang"} ke {pendingCorrection.correction?.time.replace(":", ".")} sedang menunggu Admin.
               </p>
             ) : correcting ? (
-              <form onSubmit={submitCorrection} className="space-y-3">
+              <form onSubmit={submitCorrection} noValidate className="space-y-3">
                 <p className="text-sm font-semibold">Koreksi absen {correcting === "in" ? "masuk" : "pulang"}</p>
-                <TField label="Jam sebenarnya" htmlFor="corr-time">
-                  <input id="corr-time" name="time" type="time" required defaultValue={correcting === "in" ? "07:58" : "17:05"} className={tInput} />
+                <TField label="Jam sebenarnya" htmlFor="corr-time" error={errors.time}>
+                  <input id="corr-time" name="time" type="time" required defaultValue={correcting === "in" ? "07:58" : "17:05"} aria-invalid={!!errors.time} className={tInput} />
                 </TField>
-                <TField label="Alasan" htmlFor="corr-reason">
-                  <textarea id="corr-reason" name="reason" required minLength={5} maxLength={300} rows={2} className={tInput} />
+                <TField label="Alasan" htmlFor="corr-reason" error={errors.reason}>
+                  <textarea id="corr-reason" name="reason" required minLength={5} maxLength={300} rows={2} aria-invalid={!!errors.reason} className={tInput} />
                 </TField>
                 <div className="flex gap-2">
-                  <TButton type="button" variant="outline" onClick={() => setCorrecting(null)}>
+                  <TButton
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      setCorrecting(null);
+                      setErrors({});
+                    }}
+                  >
                     Batal
                   </TButton>
                   <TButton type="submit">Kirim koreksi</TButton>

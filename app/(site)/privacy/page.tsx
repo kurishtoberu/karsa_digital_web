@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Kebijakan privasi" };
 
 export default function PrivacyPage() {
   return (
-    <ProsePage title="Kebijakan privasi" updated="16 November 2026">
+    <ProsePage title="Kebijakan privasi" updated="27 Desember 2026">
       <p>
         Halaman ini menjelaskan data apa yang dikumpulkan {company.name} melalui situs ini dan bagaimana data tersebut
         digunakan, sesuai Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.
@@ -15,6 +15,7 @@ export default function PrivacyPage() {
       <h2>Data yang kami kumpulkan</h2>
       <ul>
         <li>Data yang Anda kirim lewat WhatsApp atau email: nama, nomor WhatsApp atau email, dan isi pesan.</li>
+        <li>Jawaban di form Custom Apps. Situs ini tidak menyimpannya; kami menerimanya hanya jika Anda mengirim pesannya lewat WhatsApp.</li>
         <li>Aplikasi yang Anda minati, jika Anda menyebutkannya.</li>
       </ul>
       <h2>Data demo</h2>

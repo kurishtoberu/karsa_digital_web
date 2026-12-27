@@ -43,6 +43,14 @@ body {
   }
 }
 
+/* A menu grows out of the button that opened it (set the transform origin on the element). */
+@keyframes k-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
 /* The "demo interaktif" dot: three soft pulses, then it rests (nothing blinks forever). */
 @keyframes k-pulse-dot {
   50% {
