@@ -308,7 +308,7 @@ const catalog: AppContent[] = [
   },
 ];
 
-const hiddenApps: AppSlug[] = ["crm", "pos", "wms"];
+const hiddenApps: AppSlug[] = ["inventory", "crm", "pos", "wms"];
 export const apps = catalog.filter((app) => !hiddenApps.includes(app.slug));
 
 export function getApp(slug: string) {

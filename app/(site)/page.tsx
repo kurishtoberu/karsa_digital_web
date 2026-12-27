@@ -6,6 +6,7 @@ import { HeroCarousel } from "@/components/site/hero-carousel";
 import { apps, industryLabel, type Industry } from "@/content/apps";
 import { company, siteDescription, siteUrl } from "@/content/company";
 import { AppCard } from "@/components/site/app-card";
+import { CustomCard } from "@/components/site/custom-card";
 import { StepsLine } from "@/components/site/steps-line";
 import { AppIcon } from "@/components/ui/app-icon";
 import { Badge } from "@/components/ui/badge";
@@ -60,7 +61,7 @@ export default function HomePage() {
               Aplikasi bisnis yang bisa Anda <span className="text-highlight">coba dulu</span>.
             </h1>
             <p className="mt-5 max-w-xl text-base text-on-ink-muted sm:text-lg sm:font-normal">
-              Pantau usaha dengan Ringkasin!, kelola stok dengan Karsa Inventory, dan catat kehadiran dengan Teng! Absen.
+              Pantau usaha dengan Ringkasin! dan catat kehadiran dengan Teng! Absen.
               Butuh yang lain? Kami buatkan dari nol.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -88,22 +89,14 @@ export default function HomePage() {
       <section id="aplikasi" className="mx-auto max-w-[1200px] scroll-mt-16 px-4 py-20 sm:px-6">
         <div className="max-w-2xl">
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-accent">Aplikasi</p>
-          <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Tiga aplikasi, mulai dari yang paling Anda butuhkan</h2>
+          <h2 className="mt-3 text-xl font-bold sm:text-2xl sm:font-extrabold">Mulai dari aplikasi yang paling Anda butuhkan</h2>
           <p className="mt-3 text-fg-muted">Setiap aplikasi bisa dipakai sendiri. Tambah aplikasi lain kapan saja saat bisnis Anda bertumbuh.</p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {apps.map((a) => (
             <AppCard key={a.slug} app={a} />
           ))}
-        </div>
-        <div className="mt-5 flex flex-col items-start justify-between gap-5 rounded-lg bg-surface p-6 sm:flex-row sm:items-center">
-          <div>
-            <h3 className="text-lg font-bold">Tidak ada yang pas?</h3>
-            <p className="mt-1 text-sm text-fg-muted">Kami buatkan web app dari nol sesuai cara kerja Anda.</p>
-          </div>
-          <ButtonLink href="/custom" variant="secondary">
-            Buat aplikasi custom <ArrowRight className="size-4" aria-hidden />
-          </ButtonLink>
+          <CustomCard />
         </div>
       </section>
 

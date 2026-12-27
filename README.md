@@ -34,7 +34,7 @@ Nilai di `.env.production` ditanam ke HTML saat build. Jika nomor atau domain be
 
 ### 3. Cek setelah online
 
-- Buka beranda, `/apps/ringkasin/`, dan ketiga demo. Coba simpan data di demo.
+- Buka beranda, `/apps/ringkasin/`, dan kedua demo. Coba simpan data di demo.
 - Klik tombol WhatsApp dan pastikan nomor tujuannya benar.
 - Buka alamat yang tidak ada, misalnya `/tes-404/`. Harus muncul halaman 404 Karsa.
 - Buka `/sitemap.xml` dan `/robots.txt`. Domain di dalamnya harus domain asli.

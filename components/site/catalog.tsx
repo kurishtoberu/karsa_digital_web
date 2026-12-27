@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Search } from "lucide-react";
 import { apps, categoryLabel, type Category } from "@/content/apps";
 import { AppCard } from "./app-card";
+import { CustomCard } from "./custom-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
@@ -86,6 +87,9 @@ export function Catalog() {
               <AppCard app={a} />
             </li>
           ))}
+          <li>
+            <CustomCard />
+          </li>
         </ul>
       )}
     </div>

@@ -41,8 +41,8 @@ export default async function DemoPage({ params }: { params: Promise<{ slug: str
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <ButtonLink href={`/apps/${app.slug}#penawaran`}>Minta demo terpandu</ButtonLink>
-            <ButtonLink href="/apps/inventory/demo" variant="secondary">
-              Coba demo Inventory
+            <ButtonLink href="/apps/ringkasin/demo" variant="secondary">
+              Coba demo Ringkasin!
             </ButtonLink>
           </div>
           <ButtonLink href={`/apps/${app.slug}`} variant="ghost" size="sm" className="mt-4">

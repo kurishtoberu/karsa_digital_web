@@ -64,7 +64,7 @@ export default function CustomPage() {
         <div className="mx-auto max-w-[1200px] px-4 py-20 sm:px-6">
           <h2 className="text-xl font-bold sm:text-2xl sm:font-extrabold">Lihat aplikasi yang sudah kami buat</h2>
           <p className="mt-3 text-fg-muted">Buka demonya untuk menilai sendiri cara kami bekerja.</p>
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {apps.map((a) => (
               <li key={a.slug}>
                 <AppCard app={a} />
