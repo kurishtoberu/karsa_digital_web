@@ -17,10 +17,11 @@ export function WhatsAppFab() {
   const app = slug ? getApp(slug) : undefined;
   const text = app
     ? `Halo Karsa, saya tertarik dengan ${app.name}. Boleh minta info lebih lanjut?`
-    : pathname.startsWith("/custom")
-      ? "Halo Karsa, saya ingin membuat aplikasi custom."
-      : "Halo Karsa, saya ingin bertanya tentang aplikasi Anda.";
+    : "Halo Karsa, saya ingin bertanya tentang aplikasi Anda.";
   const demoHref = app?.demo.status === "live" ? `/apps/${app.slug}/demo` : "/apps/";
+
+  // The form on /custom ends in WhatsApp itself; a second way there would only skip its questions.
+  if (pathname.startsWith("/custom")) return null;
 
   return (
     <>

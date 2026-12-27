@@ -31,7 +31,7 @@ function DemoSkeleton() {
 function TengSkeleton() {
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-surface" aria-busy="true" aria-label="Memuat demo">
-      <div className="h-15 shrink-0 bg-highlight sm:h-11" />
+      <div className="h-16 shrink-0 bg-highlight sm:h-[49px]" />
       <div className="flex min-h-0 flex-1 justify-center gap-10 sm:px-6 sm:py-8">
         <div className="h-full w-full space-y-4 bg-bg p-4 sm:h-[780px] sm:max-h-full sm:w-[390px] sm:shrink-0 sm:rounded-[2rem] sm:border-[10px] sm:border-teng-dark">
           <div className="h-8 w-32 animate-pulse rounded-teng bg-surface-2" />

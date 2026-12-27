@@ -30,6 +30,18 @@ export function CustomForm() {
     titleRef.current?.focus();
   }, [step]);
 
+  // Each step is a history entry, so the browser's back button goes one step back instead of losing the answers.
+  useEffect(() => {
+    function onPop(e: PopStateEvent) {
+      const missing = required.findIndex((field) => !brief[field].trim());
+      const furthest = missing === -1 ? titles.length - 1 : missing;
+      setError("");
+      setStep(Math.min(e.state?.customStep ?? 0, furthest));
+    }
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [brief]);
+
   const href = whatsappLink(customBriefMessage(brief));
 
   function set(key: keyof CustomBrief, value: string) {
@@ -47,6 +59,7 @@ export function CustomForm() {
       return;
     }
     if (step < titles.length - 1) {
+      window.history.pushState({ customStep: step + 1 }, "");
       setStep(step + 1);
       return;
     }
@@ -134,10 +147,7 @@ export function CustomForm() {
             type="button"
             variant="secondary"
             size="lg"
-            onClick={() => {
-              setError("");
-              setStep(step - 1);
-            }}
+            onClick={() => window.history.back()}
           >
             <ArrowLeft className="size-4" aria-hidden /> Kembali
           </Button>

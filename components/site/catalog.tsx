@@ -25,7 +25,7 @@ export function Catalog() {
 
   const chip = (active: boolean) =>
     cn(
-      "rounded-full border px-4 py-1.5 text-sm font-semibold transition-colors",
+      "min-h-11 rounded-full border px-4 py-1.5 sm:min-h-0 text-sm font-semibold transition-colors",
       active ? "border-accent bg-accent text-on-accent" : "border-border bg-bg text-fg hover:border-accent",
     );
 

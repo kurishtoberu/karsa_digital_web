@@ -22,6 +22,8 @@ export const metadata: Metadata = {
     title: `${company.name}: Aplikasi Bisnis Siap Coba`,
     description: siteDescription,
     url: siteUrl ? `${siteUrl}/` : undefined,
+    // Setting openGraph here drops the image app/opengraph-image.jpg gives every other page.
+    images: { url: "/opengraph-image.jpg", width: 1200, height: 630 },
     locale: "id_ID",
     type: "website",
   },
@@ -62,13 +64,13 @@ export default function HomePage() {
               Butuh yang lain? Kami buatkan dari nol.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#aplikasi" variant="highlight" size="lg">
+              <ButtonLink href="#aplikasi" variant="highlight" size="lg" className="max-sm:w-full">
                 Pilih aplikasi siap pakai
               </ButtonLink>
               <ButtonLink
                 href="/custom"
                 size="lg"
-                className="border border-on-ink-muted/40 bg-transparent text-on-ink hover:bg-ink-2"
+                className="max-sm:w-full border border-on-ink-muted/40 bg-transparent text-on-ink hover:bg-ink-2"
               >
                 Buat aplikasi custom
               </ButtonLink>

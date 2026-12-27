@@ -57,6 +57,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -79,9 +80,17 @@ export function Header() {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setDrawerOpen(false);
     }
+    const close = () => setDrawerOpen(false);
+    // The dimmed page behind the drawer takes no focus. From `md` up the drawer is hidden, so it must close there.
+    const behind = [...(headerRef.current?.parentElement?.children ?? [])].filter((el) => el !== headerRef.current);
+    behind.forEach((el) => el.toggleAttribute("inert", true));
+    const desktop = matchMedia("(min-width: 48rem)");
+    desktop.addEventListener("change", close);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
+      behind.forEach((el) => el.toggleAttribute("inert", false));
+      desktop.removeEventListener("change", close);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -90,7 +99,7 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
       <a href="#konten" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent">
         Lewati ke konten
       </a>

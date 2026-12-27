@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { CheckCircle2, Info, X, XCircle } from "lucide-react";
 import { cn } from "@/lib/cn";
 
@@ -20,9 +20,15 @@ const tones = { success: "text-success", danger: "text-danger", info: "text-acce
 function Toast({ item, onClose }: { item: ToastItem; onClose: (id: number) => void }) {
   const { id, tone, message, action } = item;
   const [held, setHeld] = useState(false);
+  const actionRef = useRef<HTMLButtonElement>(null);
   const Icon = icons[tone];
 
-  // Waits while the pointer or focus is on it, and longer when there is something to undo.
+  // Deleting a row also removes the button that had focus: hand focus to the undo button.
+  useEffect(() => {
+    if (document.activeElement === document.body) actionRef.current?.focus({ preventScroll: true });
+  }, []);
+
+  // Waits while the pointer or keyboard focus is on it, and longer when there is something to undo.
   useEffect(() => {
     if (held) return;
     const timer = setTimeout(() => onClose(id), action ? 8000 : 4000);
@@ -34,7 +40,7 @@ function Toast({ item, onClose }: { item: ToastItem; onClose: (id: number) => vo
       role="status"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
+      onFocus={(e) => setHeld(e.target.matches(":focus-visible"))}
       onBlur={() => setHeld(false)}
       className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-md border border-border bg-bg py-1 pl-4 pr-1 text-sm text-fg shadow-pop motion-safe:animate-[k-fade-in_250ms_var(--ease-k)]"
     >
@@ -42,6 +48,7 @@ function Toast({ item, onClose }: { item: ToastItem; onClose: (id: number) => vo
       <span className="min-w-0 flex-1 py-2">{message}</span>
       {action && (
         <button
+          ref={actionRef}
           type="button"
           onClick={() => {
             action.onClick();
