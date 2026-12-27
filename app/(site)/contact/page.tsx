@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
+import { ButtonLink } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { WhatsAppCta } from "@/components/site/whatsapp-cta";
 
@@ -25,6 +27,13 @@ export default function ContactPage() {
         <p className="mt-1 text-sm text-fg-muted">Ceritakan aplikasi yang Anda minati dan jumlah pengguna.</p>
         <div className="mt-6">
           <WhatsAppCta text="Halo Karsa, saya ingin minta demo terpandu atau penawaran aplikasi." />
+        </div>
+        <div className="mt-8 border-t border-border pt-8">
+          <h2 className="text-lg font-bold">Butuh aplikasi custom?</h2>
+          <p className="mt-1 text-sm text-fg-muted">Jawab tiga langkah singkat. Kami buatkan web app dari nol sesuai kebutuhan Anda.</p>
+          <ButtonLink href="/custom" variant="secondary" size="lg" className="mt-6 w-full">
+            Buat aplikasi custom <ArrowRight className="size-4" aria-hidden />
+          </ButtonLink>
         </div>
       </Card>
     </div>

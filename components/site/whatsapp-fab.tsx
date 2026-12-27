@@ -20,6 +20,9 @@ export function WhatsAppFab() {
     : "Halo Karsa, saya ingin bertanya tentang aplikasi Anda.";
   const demoHref = app?.demo.status === "live" ? `/apps/${app.slug}/demo` : "/apps/";
 
+  // The form on /custom ends in WhatsApp itself; a second way there would only skip its questions.
+  if (pathname.startsWith("/custom")) return null;
+
   return (
     <>
       <div className="fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-border bg-bg/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur sm:hidden">

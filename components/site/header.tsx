@@ -12,11 +12,13 @@ import { Logo } from "./logo";
 import { cn } from "@/lib/cn";
 
 const links = [
+  { href: "/custom", label: "Custom Apps" },
   { href: "/about", label: "Tentang" },
   { href: "/contact", label: "Kontak" },
 ];
 
 function AppMenuList({ onNavigate }: { onNavigate?: () => void }) {
+  // 12px corners: the menu panel's 24px minus its 12px padding.
   return (
     <ul className="grid gap-1 sm:grid-cols-2">
       {apps.map((a) => (
@@ -24,7 +26,7 @@ function AppMenuList({ onNavigate }: { onNavigate?: () => void }) {
           <Link
             href={`/apps/${a.slug}`}
             onClick={onNavigate}
-            className="flex items-start gap-3 rounded-md p-3 transition-colors hover:bg-surface"
+            className="flex items-start gap-3 rounded-[12px] p-3 transition-colors hover:bg-surface"
           >
             <AppIcon slug={a.slug} />
             <span className="min-w-0">
@@ -41,7 +43,7 @@ function AppMenuList({ onNavigate }: { onNavigate?: () => void }) {
         <Link
           href="/apps"
           onClick={onNavigate}
-          className="flex h-full items-center gap-2 rounded-md p-3 text-sm font-semibold text-accent hover:bg-accent-soft"
+          className="flex h-full items-center gap-2 rounded-[12px] p-3 text-sm font-semibold text-accent hover:bg-accent-soft"
         >
           Lihat semua aplikasi <ArrowRight className="size-4" aria-hidden />
         </Link>
@@ -55,6 +57,7 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -77,9 +80,17 @@ export function Header() {
     function onKey(e: KeyboardEvent) {
       if (e.key === "Escape") setDrawerOpen(false);
     }
+    const close = () => setDrawerOpen(false);
+    // The dimmed page behind the drawer takes no focus. From `md` up the drawer is hidden, so it must close there.
+    const behind = [...(headerRef.current?.parentElement?.children ?? [])].filter((el) => el !== headerRef.current);
+    behind.forEach((el) => el.toggleAttribute("inert", true));
+    const desktop = matchMedia("(min-width: 48rem)");
+    desktop.addEventListener("change", close);
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
+      behind.forEach((el) => el.toggleAttribute("inert", false));
+      desktop.removeEventListener("change", close);
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
     };
@@ -88,7 +99,7 @@ export function Header() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
       <a href="#konten" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-on-accent">
         Lewati ke konten
       </a>
@@ -110,7 +121,7 @@ export function Header() {
               Aplikasi <ChevronDown className={cn("size-4 transition-transform", menuOpen && "rotate-180")} aria-hidden />
             </button>
             {menuOpen && (
-              <div id="menu-aplikasi" className="absolute left-1/2 top-full mt-2 w-[min(40rem,90vw)] -translate-x-1/2 rounded-xl border border-border bg-bg p-3 shadow-pop">
+              <div id="menu-aplikasi" className="absolute left-1/2 top-full mt-2 w-[min(40rem,90vw)] origin-top -translate-x-1/2 motion-safe:animate-[k-menu-in_180ms_var(--ease-k)] rounded-xl border border-border bg-bg p-3 shadow-pop">
                 <AppMenuList onNavigate={() => setMenuOpen(false)} />
               </div>
             )}
@@ -131,7 +142,8 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <ButtonLink href="/apps/" className="hidden sm:inline-flex">
+          {/* Phones get "Coba demo" in the bottom bar (whatsapp-fab.tsx). max-sm: beats the button's own inline-flex. */}
+          <ButtonLink href="/apps/" className="max-sm:hidden">
             Coba demo
           </ButtonLink>
           <button
@@ -148,7 +160,10 @@ export function Header() {
       </div>
 
       {drawerOpen && (
-        <div id="drawer-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg px-4 pb-6 pt-3 md:hidden">
+        <>
+        {/* Escape and the menu button close it too, so this is for pointers only. */}
+        <div className="absolute inset-x-0 top-full h-dvh bg-ink/50 md:hidden" onClick={() => setDrawerOpen(false)} aria-hidden />
+        <div id="drawer-menu" className="absolute inset-x-0 top-full origin-top-right motion-safe:animate-[k-menu-in_180ms_var(--ease-k)] max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg px-4 pb-6 pt-3 md:hidden">
           <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wide text-fg-muted">Aplikasi</p>
           <AppMenuList onNavigate={() => setDrawerOpen(false)} />
           <nav aria-label="Menu seluler" className="mt-3 flex flex-col border-t border-border pt-3">
@@ -162,6 +177,7 @@ export function Header() {
             Coba demo
           </ButtonLink>
         </div>
+        </>
       )}
     </header>
   );

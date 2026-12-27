@@ -18,7 +18,7 @@ import {
   type Day,
   type Request,
 } from "./model";
-import { Avatar, Chip, DayChip, RequestChip, TButton, TCard, TengWordmark, tInput } from "./ui";
+import { Avatar, Chip, DayChip, RequestChip, TButton, TCard, TengWordmark, TField, tInput } from "./ui";
 
 export type AdminView = "hari-ini" | "kehadiran" | "persetujuan";
 
@@ -343,13 +343,14 @@ function Persetujuan({ state, dispatch }: { state: AbsensiState; dispatch: (a: A
 function RequestCard({ state, r, dispatch }: { state: AbsensiState; r: Request; dispatch: (a: AbsensiAction) => void }) {
   const [rejecting, setRejecting] = useState(false);
   const [note, setNote] = useState("");
+  const [noteError, setNoteError] = useState("");
   const toast = useToast();
   const emp = state.employees.find((e) => e.id === r.employeeId)!;
   const range = r.from === r.to ? longDate.format(d(r.from)) : `${shortDate.format(d(r.from))} – ${shortDate.format(d(r.to))}`;
 
   function decide(status: "approved" | "rejected") {
     if (status === "rejected" && note.trim().length < 3) {
-      toast("Tulis alasan penolakan", "danger");
+      setNoteError("Tulis alasan penolakan, minimal 3 karakter.");
       return;
     }
     dispatch({ type: "request/decide", id: r.id, status, note: note.trim(), at: new Date().toISOString() });
@@ -403,15 +404,32 @@ function RequestCard({ state, r, dispatch }: { state: AbsensiState; r: Request; 
       {r.status === "pending" ? (
         <div className="mt-4 space-y-2 border-t border-border pt-3">
           {rejecting && (
-            <label className="block text-sm font-semibold">
-              Alasan penolakan
-              <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} maxLength={300} className={cn(tInput, "mt-1.5")} autoFocus />
-            </label>
+            <TField label="Alasan penolakan" htmlFor={`note-${r.id}`} error={noteError}>
+              <textarea
+                id={`note-${r.id}`}
+                value={note}
+                onChange={(e) => {
+                  setNote(e.target.value);
+                  setNoteError("");
+                }}
+                rows={2}
+                maxLength={300}
+                aria-invalid={!!noteError}
+                className={tInput}
+                autoFocus
+              />
+            </TField>
           )}
           <div className="flex gap-2">
             {rejecting ? (
               <>
-                <TButton variant="outline" onClick={() => setRejecting(false)}>
+                <TButton
+                  variant="outline"
+                  onClick={() => {
+                    setRejecting(false);
+                    setNoteError("");
+                  }}
+                >
                   Batal
                 </TButton>
                 <TButton variant="danger" className="flex-1" onClick={() => decide("rejected")}>

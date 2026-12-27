@@ -47,7 +47,7 @@ export function DemoShell({
               <p className="text-xs text-fg-muted">PT Maju Bersama</p>
             </div>
           </div>
-          <Link href={`/apps/${slug}`} className="rounded-md p-2 text-fg-muted hover:bg-surface hover:text-fg lg:hidden" aria-label="Keluar dari demo">
+          <Link href={`/apps/${slug}`} className="inline-flex size-11 items-center justify-center rounded-md text-fg-muted hover:bg-surface hover:text-fg lg:hidden" aria-label="Keluar dari demo">
             <ArrowLeft className="size-5" aria-hidden />
           </Link>
         </div>
@@ -63,7 +63,7 @@ export function DemoShell({
                     onClick={() => onChange(v.id)}
                     aria-current={on ? "page" : undefined}
                     className={cn(
-                      "flex w-full items-center gap-2.5 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold transition-colors",
+                      "flex w-full items-center gap-2.5 whitespace-nowrap rounded-md px-3 py-2 text-sm max-lg:min-h-11 font-semibold transition-colors",
                       on ? "bg-accent-soft text-accent" : "text-fg-muted hover:bg-surface hover:text-fg",
                     )}
                   >
@@ -95,10 +95,10 @@ export function DemoShell({
             <FlaskConical className="size-4" aria-hidden /> Mode demo: data fiktif, tersimpan hanya di browser Anda.
           </span>
           <span className="flex items-center gap-3 lg:hidden">
-            <button type="button" onClick={() => setConfirmReset(true)} className="underline">
+            <button type="button" onClick={() => setConfirmReset(true)} className="inline-flex min-h-11 items-center underline">
               Reset
             </button>
-            <Link href={`/apps/${slug}#penawaran`} className="underline">
+            <Link href={`/apps/${slug}#penawaran`} className="inline-flex min-h-11 items-center underline">
               Minta penawaran
             </Link>
           </span>
@@ -106,7 +106,7 @@ export function DemoShell({
 
         <header className="flex flex-wrap items-center justify-between gap-3 px-4 pb-2 pt-6 sm:px-6">
           <h1 className="text-xl font-bold">{current?.label}</h1>
-          {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+          {actions && <div className="flex flex-wrap gap-2 max-lg:[&>*]:h-11">{actions}</div>}
         </header>
 
         <main className="flex-1 px-4 pb-16 pt-4 sm:px-6">{children}</main>

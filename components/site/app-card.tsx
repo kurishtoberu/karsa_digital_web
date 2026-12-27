@@ -12,7 +12,8 @@ export function AppCard({ app }: { app: AppContent }) {
     <Card variant="interactive" className="group relative flex h-full flex-col overflow-hidden">
       <div className="relative border-b border-border">
         <AppThumb app={app} className="transition-transform duration-300 ease-k group-hover:scale-[1.02]" />
-        <span className="absolute left-3 top-3">
+        {/* Sits on the divider, so it never covers the screenshot. */}
+        <span className="absolute -bottom-2.5 left-6">
           {app.demo.status === "live" ? <Badge tone="live">Live demo</Badge> : <Badge className="bg-bg/90">Demo segera</Badge>}
         </span>
       </div>
